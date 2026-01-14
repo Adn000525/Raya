@@ -1,0 +1,2978 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>راية — ذكرٌ ينيرُ اليوم</title>
+<meta content="أدعية مأثورة من السنة النبوية — رزق، استغفار، حماية. بدون إنترنت بعد التحميل الأول." name="description"/>
+<!-- 🖼️ Icône PWA (arabe) -->
+<link href="image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' fill='%23f8fafc'/%3E%3Ccircle cx='96' cy='96' r='70' fill='%233b82f6' opacity='0.1'/%3E%3Ctext x='96' y='125' text-anchor='middle' font-size='70' fill='%231e40af' font-family='Tajawal, sans-serif'%3Eد%3C/text%3E%3C/svg%3E" rel="icon"/>
+<!-- 📱 PWA Manifest -->
+<link rel="manifest" href="manifest.json"/>
+<meta name="theme-color" content="#0b2a55"/>
+
+<!-- 🎨 Polices (arabe fluide) -->
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<style>
+    /* 🌙 رمضان+ • Glassmorphism Premium UI (RTL Arabic) */
+    :root{
+      --bg1:#F7F6F2;
+      --bg2:#F1EEE4;
+      --bg3:#E9E4D6;
+      --text:#2E2E2E;
+      --muted:#5A5A5A;
+      --card:rgba(255,255,255,0.78);
+      --card2:rgba(255,255,255,0.62);
+      --border:rgba(46,46,46,0.14);
+      --shadow:0 12px 30px rgba(0,0,0,0.10);
+      --accent:#2F6F4E;
+      --accent2:#C9A44C;
+      --danger:#B3261E;
+      --radius:22px;
+    }
+    .theme-dark{
+      --bg1:#071a33;
+      --bg2:#0b2a55;
+      --bg3:#0a1f3a;
+      --text:#ffffff;
+      --muted:rgba(255,255,255,0.75);
+      --card:rgba(255,255,255,0.11);
+      --card2:rgba(255,255,255,0.08);
+      --border:rgba(255,255,255,0.20);
+      --shadow:0 12px 30px rgba(0,0,0,0.35);
+      --accent:#7fd7ff;
+      --accent2:#b9a7ff;
+      --danger:#ff5d5d;
+    }
+*{ margin:0; padding:0; box-sizing:border-box; }
+    html,body{ height:100%; }
+
+    body{
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      color: var(--text);
+      line-height: 1.7;
+      background:
+        radial-gradient(900px 600px at 10% 10%, rgba(96,165,250,0.25), transparent 60%),
+        radial-gradient(900px 600px at 90% 20%, rgba(59,130,246,0.20), transparent 55%),
+        radial-gradient(700px 500px at 30% 90%, rgba(251,191,36,0.10), transparent 60%),
+        linear-gradient(160deg, var(--bg1), var(--bg2) 55%, var(--bg3));
+      overflow-x:hidden;
+      padding-bottom: 84px; /* space for nav */
+    }
+
+    /* subtle noise */
+    body:before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E");
+      mix-blend-mode: overlay;
+      opacity: .55;
+    }
+
+    header{
+      padding: 1.25rem 1.1rem 1.1rem;
+      text-align:center;
+      position:sticky;
+      top:0;
+      z-index:50;
+      background: rgba(6,18,38,0.55);
+      border-bottom: 1px solid rgba(255,255,255,0.10);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .logo-container{ margin-bottom: 0.7rem; }
+    .logo-default{
+      height: 56px;
+      width:auto;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.18);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.28);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    h1{
+      font-weight: 800;
+      font-size: 2.05rem;
+      letter-spacing: -0.5px;
+      color: var(--text);
+      text-shadow: 0 6px 22px rgba(0,0,0,0.35);
+    }
+    .subtitle{
+      font-weight: 400;
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-top: .25rem;
+    }
+
+    main{
+      padding: 1.2rem 1.05rem 1.4rem;
+      max-width: 720px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    section{ display:none; }
+    section.active{ display:block; animation: fadeIn .35s ease; }
+    @keyframes fadeIn{
+      from{ opacity:0; transform: translateY(10px); }
+      to{ opacity:1; transform: translateY(0); }
+    }
+
+    /* Glass cards */
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.14), rgba(255,255,255,0.08));
+      border-radius: var(--radius);
+      padding: 1.55rem;
+      margin-bottom: 1.2rem;
+      border: 1px solid var(--stroke);
+      box-shadow: 0 14px 40px var(--shadow), inset 0 1px 0 rgba(255,255,255,0.10);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+    .card:hover{
+      transform: translateY(-2px);
+      border-color: var(--stroke-strong);
+      box-shadow: 0 18px 48px var(--shadow), inset 0 1px 0 rgba(255,255,255,0.12);
+    }
+
+    .card-header{
+      display:flex;
+      align-items:center;
+      gap:.8rem;
+      margin-bottom: 1.2rem;
+    }
+    .card-icon{
+      width: 48px; height:48px;
+      border-radius: 16px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size: 1.35rem;
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.18);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.18);
+    }
+    .card-title{
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Categories grid — vertical list of feature cards */
+    .categories-grid{
+      display:flex;
+      flex-direction: column;
+      gap: .85rem;
+    }
+    .category-card{
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 18px;
+      padding: 1.05rem 1.05rem;
+      text-align: right;
+      cursor: pointer;
+      transition: all .22s ease;
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: 1rem;
+      position: relative;
+      overflow:hidden;
+    }
+    .category-card:before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background: radial-gradient(220px 120px at 20% 20%, rgba(96,165,250,0.22), transparent 60%);
+      opacity:.55;
+      pointer-events:none;
+    }
+    .category-card:hover{
+      transform: translateY(-2px);
+      border-color: rgba(96,165,250,0.40);
+      box-shadow: 0 16px 34px var(--shadow2);
+    }
+    .category-card.active{
+      border-color: rgba(96,165,250,0.55);
+      background: rgba(96,165,250,0.10);
+    }
+    .category-icon{
+      font-size: 1.55rem;
+      margin:0;
+      color: var(--accent);
+      width: 44px;
+      height: 44px;
+      border-radius: 16px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: rgba(255,255,255,0.09);
+      border: 1px solid rgba(255,255,255,0.16);
+      flex: 0 0 44px;
+    }
+    .category-name{
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+      margin:0;
+    }
+    .category-count{
+      font-size: .85rem;
+      color: var(--muted2);
+      font-weight: 500;
+      margin:0;
+      white-space: nowrap;
+    }
+    /* layout inside category card: icon | text stack | count */
+    .category-card > div:nth-child(2){
+      flex: 1;
+      display:flex;
+      flex-direction: column;
+      gap: .15rem;
+    }
+
+    /* Dua content */
+    .dua-text{
+      font-size: 1.6rem;
+      line-height: 2.2;
+      text-align: right;
+      direction: rtl;
+      margin: 1.1rem 0;
+      padding: 1.2rem;
+      background: rgba(255,255,255,0.07);
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.16);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+
+    .dua-meta{
+      background: rgba(255,255,255,0.07);
+      border-radius: 18px;
+      padding: 1.1rem 1.15rem;
+      border: 1px solid rgba(255,255,255,0.16);
+    }
+    .dua-title{
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: .55rem;
+    }
+    .dua-translation{
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-bottom: .75rem;
+      line-height: 1.8;
+    }
+    .dua-context{
+      color: rgba(251,191,36,0.95);
+      display:block;
+      margin: .55rem 0;
+      font-weight: 600;
+    }
+    .dua-source{
+      display:block;
+      margin-top: .7rem;
+      padding-top: .7rem;
+      border-top: 1px dashed rgba(255,255,255,0.18);
+      color: var(--muted2);
+      font-size: .9rem;
+    }
+
+    /* Buttons */
+    .btn-group{
+      display:flex;
+      gap: .85rem;
+      margin-top: 1.2rem;
+      flex-wrap: wrap;
+    }
+    .btn{
+      flex:1;
+      min-width: 140px;
+      padding: .85rem 1.2rem;
+      border-radius: 16px;
+      font-weight: 700;
+      font-size: 1.02rem;
+      cursor:pointer;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap: .55rem;
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease, background .2s ease;
+      user-select:none;
+    }
+    .btn:active{ transform: translateY(1px) scale(0.995); }
+
+    .btn-primary{
+      background: linear-gradient(135deg, rgba(96,165,250,0.95), rgba(59,130,246,0.95));
+      color: rgba(255,255,255,0.96);
+      border: 1px solid rgba(255,255,255,0.18);
+      box-shadow: 0 14px 34px rgba(59,130,246,0.20);
+    }
+    .btn-primary:hover{
+      box-shadow: 0 18px 42px rgba(59,130,246,0.26);
+    }
+    .btn-outline{
+      background: rgba(255,255,255,0.07);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+    .btn-outline:hover{
+      border-color: rgba(96,165,250,0.45);
+      background: rgba(255,255,255,0.10);
+    }
+
+    .btn.ghost{
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,0.14);
+      min-width: 80px;
+      flex: 0 0 auto;
+    }
+    .btn.ghost:hover{
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.22);
+    }
+
+    /* Prayer times */
+    .prayer-list{
+      display:flex;
+      flex-direction: column;
+      gap: .8rem;
+    }
+    .prayer-item{
+      display:flex;
+      justify-content: space-between;
+      padding: .9rem 1.05rem;
+      background: rgba(255,255,255,0.07);
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.16);
+    }
+    .prayer-item.iftar{
+      background: linear-gradient(135deg, rgba(251,191,36,0.16), rgba(255,255,255,0.06));
+      border-color: rgba(251,191,36,0.28);
+    }
+    .prayer-name{ font-weight: 700; color: var(--text); }
+    .prayer-time{ font-weight: 800; color: rgba(96,165,250,0.95); }
+    .prayer-item.iftar .prayer-time{ color: rgba(251,191,36,0.95); }
+
+    /* Navigation */
+    .top-tabs{
+      display:flex;
+      gap:.55rem;
+      align-items:center;
+      justify-content:flex-start;
+      overflow-x:auto;
+      -webkit-overflow-scrolling: touch;
+      padding:.6rem .6rem .75rem;
+      margin: .8rem auto 0;
+      width: calc(100% - 12px);
+      max-width: 920px;
+      border-radius: 18px;
+      background: var(--card2);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .top-tabs::-webkit-scrollbar{height:0}
+    .top-tabs a{
+      display:flex; flex-direction:column; gap:.25rem;
+      align-items:center; justify-content:center;
+      min-width:72px;
+      padding:.55rem .55rem;
+      border-radius: 14px;
+      color: var(--text);
+      text-decoration:none;
+      border:1px solid var(--border);
+      background: var(--card);
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
+    }
+    .top-tabs a .nav-ico{font-size:1.15rem}
+    .top-tabs a .nav-label{font-size:.78rem; opacity:.95}
+    .top-tabs a.active{
+      background: rgba(47,111,78,0.14);
+      border-color: rgba(47,111,78,0.35);
+      transform: translateY(-1px);
+    }
+nav a{
+      display:flex;
+      flex-direction: column;
+      align-items:center;
+      padding: .45rem 0;
+      text-decoration:none;
+      color: var(--muted2);
+      font-size: .78rem;
+      width: 25%;
+      transition: all .2s ease;
+      font-weight: 600;
+    }
+    nav a.active{ color: var(--text); }
+    nav a.active .nav-icon{
+      filter: drop-shadow(0 10px 18px rgba(96,165,250,0.30));
+      transform: translateY(-1px);
+    }
+    .nav-icon{
+      font-size: 1.35rem;
+      margin-bottom: .2rem;
+    }
+
+    footer{
+      text-align:center;
+      font-size: .8rem;
+      color: var(--muted2);
+      margin-top: 1.8rem;
+      padding: 0 1rem 1.2rem;
+      line-height: 1.7;
+      text-shadow: 0 4px 18px rgba(0,0,0,0.35);
+    }
+    #sw-status{ color: rgba(96,165,250,0.95); }
+
+    /* Small screens */
+    @media (max-width: 480px){
+      h1{ font-size: 1.9rem; }
+      .btn{ font-size: .98rem; padding: .82rem 1.05rem; }
+      .dua-text{ font-size: 1.52rem; }
+    }
+
+    /* Reduce motion */
+    @media (prefers-reduced-motion: reduce){
+      *{ transition: none !important; animation: none !important; }
+    }
+  
+  /* ===== Brand header ===== */
+  .app-header { position: sticky; top: 0; z-index: 20; padding: 18px 14px 10px; background: linear-gradient(180deg, rgba(2,6,23,.85), rgba(2,6,23,.2)); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,.08); }
+  .header-row { display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 10px; align-items: center; }
+  .brand-slot { display:flex; align-items:center; justify-content:center; }
+  .brand-left { justify-content:flex-start; }
+  .brand-right { justify-content:flex-end; }
+  .brand-img { max-height: 120px; max-width: 360px; object-fit: contain; filter: drop-shadow(0 10px 18px rgba(0,0,0,.35)); }
+  @media (max-width: 520px){ .brand-img{ max-height:80px; max-width:220px; } }
+  .brand-center { text-align:center; }
+  .app-title { font-size: 28px; font-weight: 800; letter-spacing: .5px; color: rgba(255,255,255,.95); }
+  .subtitle { margin-top: 4px; font-size: 13px; color: rgba(255,255,255,.75); }
+
+  /* ===== Icon button + modal ===== */
+  .icon-btn { border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.06); color: rgba(255,255,255,.92); border-radius: 12px; padding: 8px 10px; cursor:pointer; }
+  .icon-btn:hover { background: rgba(255,255,255,.10); }
+  .card-header { display:flex; align-items:center; gap:10px; justify-content: space-between; }
+  .card-header .card-title { flex: 1; }
+  .modal { position: fixed; inset: 0; display: none; z-index: 50; }
+  .modal.show { display:block; }
+  .modal-backdrop { position:absolute; inset:0; background: rgba(0,0,0,.55); backdrop-filter: blur(6px); }
+  .modal-sheet { position:absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: min(92vw, 520px); border-radius: 22px; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.08); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 24px 80px rgba(0,0,0,.55); padding: 14px; }
+  .modal-header { display:flex; align-items:center; justify-content: space-between; gap:10px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,.12); }
+  .modal-title { font-weight: 800; }
+  .modal-body { padding: 12px 2px 6px; }
+  .modal-footer { display:flex; justify-content:flex-end; gap:10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.12); }
+  .hint { font-size: 13px; color: rgba(255,255,255,.78); margin-bottom: 10px; }
+  .prefs-list { display:grid; gap: 8px; }
+  .pref-row { display:flex; align-items:center; justify-content: space-between; gap:10px; padding: 10px 12px; border-radius: 16px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.05); }
+  .pref-row label { display:flex; align-items:center; gap:10px; cursor:pointer; }
+  .pref-row input { width: 18px; height: 18px; accent-color: #60a5fa; }
+
+  /* ===== Calendar ===== */
+  .calendar-toolbar { display:flex; align-items:center; justify-content: space-between; gap: 10px; margin-top: 10px; }
+  .cal-month { font-weight: 800; text-align:center; flex:1; }
+  .calendar-legend { display:flex; gap:14px; justify-content:center; align-items:center; margin: 10px 0 6px; color: rgba(255,255,255,.80); font-size: 12px; flex-wrap: wrap; }
+  .legend-item { display:flex; align-items:center; gap:6px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; display:inline-block; }
+  .dot.g { background: #22c55e; }
+  .dot.h { background: #fbbf24; }
+  .dot.f { background: #ef4444; }
+  .calendar-grid { display:grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-top: 10px; }
+  .dow { font-size: 12px; text-align:center; color: rgba(255,255,255,.70); padding: 6px 0; }
+  .day { position: relative; min-height: 70px; padding: 10px 10px 8px; border-radius: 16px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.06); cursor:pointer; overflow:hidden; }
+  .day:hover { background: rgba(255,255,255,.09); }
+  .day.muted { opacity:.45; }
+  .day.selected { outline: 2px solid rgba(96,165,250,.6); }
+  .g-date { color: #22c55e; font-weight: 900; font-size: 16px; }
+  .h-date { color: #fbbf24; font-weight: 800; font-size: 12px; margin-top: 2px; }
+  .day.holiday { border-color: rgba(239,68,68,.55); background: rgba(239,68,68,.12); }
+  .day.holiday:hover { background: rgba(239,68,68,.16); }
+  .holiday-tag { position:absolute; inset-inline-start: 8px; top: 8px; font-size: 11px; color: white; background: rgba(239,68,68,.9); padding: 3px 7px; border-radius: 999px; box-shadow: 0 10px 20px rgba(0,0,0,.25); }
+  .calendar-details { margin-top: 12px; padding: 12px 14px; border-radius: 18px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.05); color: rgba(255,255,255,.88); }
+
+
+    .header-actions{
+      position: absolute;
+      top: 14px;
+      inset-inline-end: 14px;
+      display:flex;
+      gap:10px;
+      z-index: 50;
+    }
+    .header-actions .icon-btn{
+      width:auto;
+      padding: .45rem .7rem;
+      border-radius: 999px;
+      font-weight: 800;
+      letter-spacing: .04em;
+    }
+
+    /* Dashboard (Prayer Home) */
+    .dash-wrap{ display:flex; flex-direction:column; gap:12px; margin-bottom: 14px; }
+    .dash-grid{ display:grid; grid-template-columns: 1fr 1fr; gap:12px; }
+    @media (max-width: 420px){ .dash-grid{ grid-template-columns: 1fr; } }
+    .dash-card{
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 16px;
+      padding: 12px 12px;
+      box-shadow: 0 18px 50px rgba(0,0,0,0.25);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .dash-label{ color: var(--muted2); font-size:.85rem; margin-bottom:6px; }
+    .dash-value{ font-size:1.05rem; font-weight: 900; letter-spacing: .02em; }
+    .dash-sub{ color: rgba(255,255,255,0.78); font-size:.85rem; margin-top:6px; line-height:1.5; }
+    .dua-day-card .dash-value{ font-size: 1.0rem; }
+    .dua-day-card .dua-snippet{ margin-top:8px; font-size:.92rem; color: rgba(255,255,255,0.90); line-height: 1.7; }
+    .dua-day-card .dua-meta{ margin-top:8px; color: var(--muted2); font-size:.8rem; }
+    .dua-day-card .btn{ margin-top:10px; width:100%; }
+    .countdown{
+      display:flex; align-items:baseline; justify-content:space-between; gap:10px;
+    }
+    .countdown .time{ font-size: 1.25rem; font-weight: 950; }
+    .countdown .name{ color: rgba(255,255,255,0.92); font-weight: 900; }
+
+
+/* --- V6 Enhancements --- */
+nav a{gap:.45rem; justify-content:center;}
+.nav-ico{font-size:1.25rem; line-height:1;}
+.nav-label{font-size:.9rem;}
+.dua-search-wrap{margin-top:.8rem;}
+.dua-search{
+  width:100%;
+  padding:.8rem 1rem;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.08);
+  color:var(--white);
+  outline:none;
+}
+.dua-search::placeholder{color:rgba(255,255,255,.65);}
+.dua-list{
+  margin-top:.8rem;
+  display:flex;
+  flex-direction:column;
+  gap:.55rem;
+  max-height:260px;
+  overflow:auto;
+  padding-right:.25rem;
+}
+.dua-item{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.8rem;
+  padding:.75rem .9rem;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,.14);
+  background:rgba(255,255,255,.07);
+  cursor:pointer;
+}
+.dua-item:hover{background:rgba(255,255,255,.10);}
+.dua-item.active{border-color:rgba(255,255,255,.35); background:rgba(255,255,255,.11);}
+.dua-item-title{font-weight:700;}
+.dua-item-badge{
+  font-size:.8rem;
+  opacity:.85;
+  padding:.15rem .55rem;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,.18);
+}
+
+    .chip{padding:.55rem .8rem;border-radius:999px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.88);cursor:pointer;font-size:.9rem;}
+    .chip.active{background:rgba(245,158,11,0.18);border-color:rgba(245,158,11,0.45);}
+    .input{width:100%;padding:.7rem .85rem;border-radius:14px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.05);color:rgba(255,255,255,0.92);outline:none;}
+    .input::placeholder{color:rgba(255,255,255,0.55)}
+    .stack{display:flex;flex-direction:column;gap:.75rem;}
+    .azkar-item{padding:.9rem .95rem;border-radius:18px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.05);}
+    .azkar-ar{font-size:1.05rem;line-height:1.9;color:rgba(255,255,255,0.94);}
+    .azkar-en{font-size:.92rem;line-height:1.6;color:rgba(255,255,255,0.78);margin-top:.55rem;}
+    .azkar-meta{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-top:.7rem;opacity:.9;}
+    .badge{display:inline-flex;align-items:center;gap:.35rem;padding:.25rem .55rem;border-radius:999px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.06);font-size:.78rem;}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;}
+    @media (max-width:700px){ .grid-2{grid-template-columns:1fr;} }
+    .card.mini{padding:.9rem .95rem;}
+    .label{font-size:.85rem;opacity:.75;margin-bottom:.45rem;}
+    .tiny{font-size:.85rem;opacity:.75;}
+    .pill{padding:.25rem .55rem;border-radius:999px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.06);font-size:.78rem;opacity:.9;white-space:nowrap;}
+    .tasbih-center{display:flex;flex-direction:column;align-items:center;gap:.8rem;}
+    .tasbih-count{font-size:2.6rem;font-weight:800;letter-spacing:.02em;}
+    .tasbih-btn{width:180px;height:180px;border-radius:999px;border:1px solid rgba(255,255,255,0.18);background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.95);font-size:1.2rem;cursor:pointer;box-shadow:0 18px 45px rgba(0,0,0,0.35);}
+    .tasbih-btn:active{transform:scale(.98)}
+    .asma-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.85rem;}
+    @media (max-width:900px){ .asma-grid{grid-template-columns:repeat(3,minmax(0,1fr));} }
+    @media (max-width:650px){ .asma-grid{grid-template-columns:repeat(2,minmax(0,1fr));} }
+    .asma-card{padding:.85rem .85rem .95rem;border-radius:18px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.05);min-height:132px;display:flex;flex-direction:column;gap:.35rem;}
+    .asma-num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:999px;background:rgba(245,158,11,0.22);border:1px solid rgba(245,158,11,0.55);font-weight:800;font-size:.85rem;align-self:flex-start;}
+    .asma-ar{font-size:1.1rem;font-weight:800;}
+    .asma-tr{font-size:.85rem;opacity:.8;}
+    .asma-mean{font-size:.86rem;opacity:.82;margin-top:auto;}
+
+
+/* Quick modules */
+.quick-modules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin-top:.5rem}
+.qm{appearance:none;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);backdrop-filter: blur(14px);
+  border-radius:16px;padding:.85rem .75rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.45rem;
+  color:inherit;cursor:pointer;transition:transform .08s ease, background .12s ease,border-color .12s ease}
+.qm:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28)}
+.qm:active{transform:scale(.98)}
+.qm-ico{font-size:22px;filter: drop-shadow(0 10px 14px rgba(0,0,0,.25))}
+.qm-t{font-weight:700;font-size:13.5px;opacity:.95}
+@media (min-width: 900px){ .quick-modules{grid-template-columns:repeat(6,minmax(0,1fr));} }
+
+/* V12 fixes: keep all 6 modules visible (no hidden tabs in RTL), stable layout */
+.top-tabs{
+  overflow: visible !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+}
+.top-tabs a{
+  flex: 1 1 140px !important;
+  justify-content: center !important;
+}
+@media (max-width: 620px){
+  .top-tabs a{ flex: 1 1 calc(33.333% - .6rem) !important; }
+  .top-tabs{ gap: .5rem !important; }
+}
+@media (max-width: 420px){
+  .top-tabs a{ flex: 1 1 calc(50% - .6rem) !important; }
+}
+
+
+    /* Light theme readability tweaks */
+    .chip, .pill, .seg-btn, .btn, input, select, textarea{
+      color: var(--text) !important;
+    }
+    .chip, .pill, .seg-btn{
+      background: var(--card) !important;
+      border-color: var(--border) !important;
+    }
+    .chip.active, .pill.active, .seg-btn.active{
+      background: rgba(201,164,76,0.18) !important;
+      border-color: rgba(201,164,76,0.40) !important;
+    }
+    .credit{
+      margin-top: 6px;
+      font-size: 13px;
+      opacity: .85;
+      color: var(--muted);
+      text-align:center;
+    }
+/* Step2: spiritual intent block under title */
+.app-intent{
+  margin-top:6px;
+  font-size:14px;
+  line-height:1.65;
+  opacity:0.92;
+  text-align:center;
+}
+/* === Light mode contrast fix: dark sand background === */
+:root{
+  --light-bg-main: #D2B46A; /* dark sand */
+  --light-bg-card: rgba(210,180,106,0.40);
+  --light-text-primary: #2a2416; /* dark brown for light mode */
+}
+
+body.light, body:not(.theme-dark){
+  background: var(--light-bg-main) !important;
+  color: var(--light-text-primary);
+}
+
+body.light .card,
+body:not(.theme-dark) .card{
+  background: var(--light-bg-card) !important;
+}
+
+body.light .subtitle,
+body.light .app-intent,
+body.light .card,
+body.light .card *,
+body:not(.theme-dark) .subtitle,
+body:not(.theme-dark) .app-intent{
+  color: var(--light-text-primary) !important;
+}
+/* === Step5: Keep HEADER text white in light mode for readability === */
+body.light header.app-header .app-title,
+body:not(.theme-dark) header.app-header .app-title,
+body.light header.app-header .subtitle,
+body:not(.theme-dark) header.app-header .subtitle,
+body.light header.app-header .app-intent,
+body:not(.theme-dark) header.app-header .app-intent,
+body.light header.app-header .credit,
+body:not(.theme-dark) header.app-header .credit,
+body.light .credit-footer,
+body:not(.theme-dark) .credit-footer{
+  color: rgba(255,255,255,0.92) !important;
+}
+body.light header.app-header .subtitle,
+body:not(.theme-dark) header.app-header .subtitle,
+body.light header.app-header .app-intent,
+body:not(.theme-dark) header.app-header .app-intent,
+body.light .credit-footer,
+body:not(.theme-dark) .credit-footer{
+  opacity: 0.90;
+}
+/* === PWA Install button (distinct from Info) === */
+.install-btn{
+  background: rgba(245,158,11,0.18) !important; /* amber */
+  border-color: rgba(245,158,11,0.55) !important;
+}
+.install-btn:hover{
+  background: rgba(245,158,11,0.28) !important;
+}
+.install-btn-wide{
+  background: rgba(245,158,11,0.90) !important;
+  border: 1px solid rgba(245,158,11,0.95) !important;
+  color: #111 !important;
+}
+.install-btn-wide:hover{ filter: brightness(0.98); }
+</style>
+</head>
+<body>
+<header class="app-header">
+<div class="header-row">
+<div class="brand-slot brand-left">
+<img alt="Logo" class="brand-img" id="appLogo" loading="lazy" onerror="this.style.display='none';document.documentElement.classList.add('no-logo');" src="logo.png"/>
+</div>
+<div class="brand-center">
+<div class="app-title">راية</div>
+<div class="subtitle" data-i18n="app_subtitle">مساحة رقمية هادئة للذكر، والتقرب إلى الله.<br/>تطبيق مجاني، بلا إعلانات، بلا تتبع.<br/>صُنع بنية الصدقة الجارية، ومتاح للجميع.</div>
+<div class="app-intent" id="appIntent">
+مساحة رقمية هادئة للذكر، والتقرب إلى الله.<br/>
+تطبيق مجاني، بلا إعلانات، بلا تتبع.<br/>
+صُنع بنية الصدقة الجارية، ومتاح للجميع.
+</div>
+<div class="credit" data-i18n="credit_line"></div>
+</div>
+<div class="brand-slot brand-right">
+<img alt="Signature" class="brand-img" id="appSignature" loading="lazy" onerror="this.style.display='none';document.documentElement.classList.add('no-signature');" src="signature.png"/>
+</div>
+<div class="header-actions">
+<button class="icon-btn" id="install-btn" title="تثبيت التطبيق / Install" type="button" style="display:none">⬇️</button>
+<a class="icon-btn" id="notif-btn" data-tab="rappels" href="#rappels" title="إشعارات / Notifications">🔔</a>
+<button class="icon-btn" id="lang-toggle" title="English / العربية" type="button">EN</button>
+<button class="icon-btn" id="theme-toggle" title="الوضع الليلي / Theme" type="button">🌙</button>
+<button class="icon-btn" id="info-toggle" title="معلومات / Info" type="button" onclick="openInfoModal()" >ℹ️</button>
+</div>
+</div>
+
+<nav class="top-tabs" aria-label="Main navigation">
+  <a class="active" data-tab="horaires" href="#horaires"><span class="nav-ico">🕌</span><span class="nav-label" data-i18n="nav_prayer">أوقات</span></a>
+  <a data-tab="calendar" href="#calendar"><span class="nav-ico">📅</span><span class="nav-label" data-i18n="nav_calendar">تقويم</span></a>
+  <a data-tab="azkar" href="#azkar"><span class="nav-ico">🧿</span><span class="nav-label" data-i18n="nav_azkar">أذكار</span></a>
+  <a data-tab="tasbih" href="#tasbih"><span class="nav-ico">📿</span><span class="nav-label" data-i18n="nav_tasbih">مسبحة</span></a>
+  <a data-tab="asma" href="#asma"><span class="nav-ico">⭐</span><span class="nav-label" data-i18n="nav_asma">الأسماء</span></a>
+  <a data-tab="dua" href="#dua"><span class="nav-ico">🤲</span><span class="nav-label" data-i18n="nav_dua">أدعية</span></a>
+</nav>
+
+</header>
+<main>
+<!-- 🤲 قسم الأدعية -->
+<section id="dua">
+<div class="card">
+<div class="card-header">
+<div class="card-icon">🤲</div>
+<div class="card-title" data-i18n="dua_choose_category">اختر الفئة</div><button class="icon-btn" id="dua-settings-btn" title="إعدادات الأدعية" type="button">⚙️</button>
+</div>
+<div class="dua-search-wrap"><input class="dua-search" data-i18n-placeholder="dua_search_placeholder" id="dua-search" placeholder="ابحث في الأدعية..." type="search"/></div><div class="categories-grid" id="categories-grid">
+<!-- سيتم ملؤها ديناميكيًا -->
+</div><div class="dua-list" id="dua-list"></div>
+</div>
+<div class="card">
+<div class="dua-text" id="dua-text">
+          اختر فئة لعرض الأدعية
+        </div>
+<div class="dua-meta">
+<div class="dua-title" id="dua-title">—</div>
+<div class="dua-translation" id="dua-translation">—</div>
+<span class="dua-context" id="dua-context"></span>
+<small class="dua-source" id="dua-source"></small>
+</div>
+<div class="btn-group"><button class="btn btn-outline" data-i18n="prev" id="dua-prev" type="button">السابق</button>
+<button class="btn btn-primary" id="copy-btn">
+<span data-i18n="copy">نسخ</span> 📋
+          </button>
+<button class="btn btn-outline" data-i18n="next" id="dua-next" type="button">التالي</button></div>
+</div>
+<div class="card">
+<div class="card-header">
+<div class="card-icon">🗓️</div>
+<div class="card-title">تذكير اليوم</div>
+</div>
+<p id="daily-dua" style="font-size:1.1rem; line-height:1.9;">« بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ... »</p>
+<small style="display:block; margin-top:0.8rem; color:var(--gray-500);">يُقال ٣ مرات صباحًا ومساءً</small>
+</div>
+</section>
+<!-- 🕋 قسم أوقات الصلاة -->
+<!-- 📅 قسم التقويم (ميلادي + هجري) -->
+<section id="horaires" class="active">
+<div class="card">
+<div class="card-header">
+<div class="card-icon">🕌</div>
+<div class="card-title" data-i18n="prayer_title">أوقات الصلاة اليوم</div>
+</div>
+<div class="dash-wrap">
+<div class="dash-grid">
+<div class="dash-card">
+<div class="dash-label" data-i18n="today_hijri">تاريخ اليوم (هجري)</div>
+<div class="dash-value" id="today-hijri">—</div>
+</div>
+<div class="dash-card">
+<div class="dash-label" data-i18n="today_greg">تاريخ اليوم (ميلادي)</div>
+<div class="dash-value" id="today-greg">—</div>
+</div>
+<div class="dash-card" style="grid-column: 1 / -1;">
+<div class="dash-label" data-i18n="next_prayer">الصلاة القادمة</div>
+<div class="countdown">
+<div class="name" id="next-prayer-name">—</div>
+<div class="time" id="next-prayer-countdown">—</div>
+</div>
+<div class="dash-sub" id="next-prayer-at">—</div>
+</div>
+</div>
+<div class="dash-card dua-day-card">
+<div class="dash-label" data-i18n="dua_of_day">دعاء اليوم</div>
+<div class="dash-value" id="dash-dua-title">—</div>
+<div class="dua-snippet" id="dash-dua-text">—</div>
+<div class="dua-meta" id="dash-dua-meta"></div>
+<button class="btn btn-primary" data-i18n="open_in_duas" id="open-dua-of-day" type="button">عرض داخل الأدعية</button>
+</div>
+</div>
+<div id="location" style="display:none"></div>
+<div class="prayer-list" id="prayer-list">
+<!-- سيتم ملؤها -->
+</div>
+<button class="btn btn-primary" data-i18n="refresh" id="refresh-btn" style="margin-top:1.3rem;" type="button">
+<span>تحديث</span> ↻
+    </button>
+</div>
+</section>
+
+<section id="calendar">
+<div class="card">
+<div class="card-header">
+<div class="card-icon">📅</div>
+<div class="card-title">التقويم (ميلادي + هجري)</div>
+</div>
+<div class="calendar-toolbar">
+<button class="btn ghost" id="cal-prev" type="button">◀</button>
+<div class="cal-month" id="cal-month-label">—</div>
+<div style="display:flex; gap:8px; align-items:center;">
+<button class="icon-btn" id="cal-year-btn" title="عرض السنة" type="button">📆</button>
+<button class="icon-btn" id="cal-holidays-btn" title="قائمة المناسبات" type="button">★</button>
+<button class="icon-btn" id="cal-print-btn" title="طباعة / حفظ PDF" type="button">🖨️</button>
+</div>
+<button class="btn ghost" id="cal-next" type="button">▶</button>
+</div>
+<div class="calendar-legend">
+<span class="legend-item"><span class="dot g"></span>ميلادي</span>
+<span class="legend-item"><span class="dot h"></span>هجري</span>
+<span class="legend-item"><span class="dot f"></span>مناسبة</span>
+</div>
+<div aria-label="Calendar grid" class="calendar-grid" id="calendar-grid">
+<!-- generated -->
+</div>
+<div class="calendar-details" id="calendar-details">
+          اختر يوماً لعرض التفاصيل
+        </div>
+</div>
+</section>
+<!-- 🔔 قسم التذكيرات -->
+<section id="rappels">
+<div class="card">
+<div class="card-header">
+<div class="card-icon">🔔</div>
+<div class="card-title">إشعارات الصلاة</div>
+</div>
+<p style="margin-bottom:1.3rem; color:var(--gray-500);">فعّل التذكيرات لتلقي تنبيهات لطيفة قبل الصلاة.</p>
+<label style="display:flex; align-items:center; margin:0.8rem 0; gap:0.8rem;">
+<input checked="" id="notif-iftar" style="width:18px; height:18px;" type="checkbox"/>
+<span>وقت الإفطار (المغرب)</span>
+</label>
+<label style="display:flex; align-items:center; margin:0.8rem 0; gap:0.8rem;">
+<input checked="" id="notif-fajr" style="width:18px; height:18px;" type="checkbox"/>
+<span>صلاة الفجر</span>
+</label>
+<label style="display:flex; align-items:center; margin:0.8rem 0; gap:0.8rem;">
+<input id="notif-maghrib" style="width:18px; height:18px;" type="checkbox"/>
+<span>الأذان (جميع الصلوات)</span>
+</label>
+<button class="btn btn-primary" id="enable-notif" style="margin-top:1.3rem;">
+<span>تفعيل الإشعارات</span> 🔔
+        </button>
+<div id="notif-status" style="margin-top:0.7rem; font-size:0.9rem; color:var(--blue-600);"></div>
+</div>
+</section>
+
+<!-- 🧿 أذكار -->
+<section id="azkar">
+  <div class="card">
+    <div class="row" style="justify-content:space-between; align-items:center; gap:.75rem;">
+      <h2 style="margin:0" data-i18n="azkar_title">الأذكار</h2>
+      <div class="pill" data-i18n="azkar_hint">اختر فئة ثم تصفّح الأذكار</div>
+    </div>
+    <div class="row" style="margin-top:.9rem; gap:.6rem; flex-wrap:wrap;">
+      <button class="chip active" data-azkar-cat="morning" data-i18n="azkar_morning">أذكار الصباح</button>
+      <button class="chip" data-azkar-cat="evening" data-i18n="azkar_evening">أذكار المساء</button>
+      <button class="chip" data-azkar-cat="sleep" data-i18n="azkar_sleep">أذكار النوم</button>
+      <button class="chip" data-azkar-cat="wake" data-i18n="azkar_wake">أذكار الاستيقاظ</button>
+      <button class="chip" data-azkar-cat="after_prayer" data-i18n="azkar_after_prayer">بعد الصلاة</button>
+      <button class="chip" data-azkar-cat="general" data-i18n="azkar_general">متفرقة</button>
+    </div>
+
+    <div style="margin-top:1rem;">
+      <input id="azkarSearch" class="input" type="search" placeholder="بحث…" data-i18n-placeholder="search" />
+    </div>
+
+    <div id="azkarList" class="stack" style="margin-top:1rem;"></div>
+
+    <div class="row" style="margin-top:1rem; justify-content:space-between; gap:.6rem;">
+      <button class="btn" id="azkarPrev" data-i18n="prev">السابق</button>
+      <button class="btn btn-primary" id="azkarCopy" data-i18n="copy">نسخ</button>
+      <button class="btn" id="azkarNext" data-i18n="next">التالي</button>
+    </div>
+  </div>
+</section>
+
+<!-- 📿 مسبحة -->
+<section id="tasbih">
+  <div class="card">
+    <div class="row" style="justify-content:space-between; align-items:center; gap:.75rem;">
+      <h2 style="margin:0" data-i18n="tasbih_title">المسبحة</h2>
+      <div class="pill" data-i18n="tasbih_hint">اضغط للتسبيح — واحفظ عدّادك</div>
+    </div>
+
+    <div class="grid-2" style="margin-top:1rem;">
+      <div class="card mini">
+        <div class="label" data-i18n="tasbih_dhikr">الذكر</div>
+        <select id="tasbihPreset" class="input">
+          <option value="subhanallah">سبحان الله</option>
+          <option value="alhamdulillah">الحمد لله</option>
+          <option value="allahuakbar">الله أكبر</option>
+          <option value="la_ilaha_illa_allah">لا إله إلا الله</option>
+          <option value="astaghfirullah">أستغفر الله</option>
+          <option value="salawat">اللهم صلّ على محمد</option>
+          <option value="custom" data-i18n="custom">مخصص…</option>
+        </select>
+        <input id="tasbihCustom" class="input" type="text" placeholder="اكتب الذكر هنا…" style="margin-top:.6rem; display:none;" />
+      </div>
+
+      <div class="card mini">
+        <div class="label" data-i18n="tasbih_target">الهدف</div>
+        <div class="row" style="gap:.6rem; align-items:center;">
+          <input id="tasbihTarget" class="input" type="number" min="0" value="33" style="max-width:140px;" />
+          <button class="btn" id="tasbihReset" data-i18n="reset">تصفير</button>
+        </div>
+        <div class="tiny" style="margin-top:.5rem;" data-i18n="tasbih_save_note">يتم حفظ العدّاد تلقائياً على جهازك.</div>
+      </div>
+    </div>
+
+    <div class="tasbih-center" style="margin-top:1.1rem;">
+      <div class="tasbih-count" id="tasbihCount">0</div>
+      <button class="tasbih-btn" id="tasbihTap" aria-label="Tap to count" data-i18n="tasbih_tap">اضغط</button>
+      <div class="tiny" id="tasbihProgress"></div>
+    </div>
+
+    <div class="row" style="margin-top:1rem; gap:.6rem; justify-content:space-between;">
+      <button class="btn" id="tasbihMinus">-1</button>
+<button class="btn" id="tasbihPlus">+1</button>
+    </div>
+  </div>
+</section>
+
+<!-- ⭐ الأسماء الحسنى -->
+<section id="asma">
+  <div class="card">
+    <div class="row" style="justify-content:space-between; align-items:center; gap:.75rem;">
+      <h2 style="margin:0" data-i18n="asma_title">أسماء الله الحسنى (99)</h2>
+      <div class="pill" id="asmaCountPill">99</div>
+    </div>
+    <div class="tiny" style="margin-top:.35rem;" data-i18n="asma_sub">تأمل في أسماء الله الحسنى ومعانيها.</div>
+
+    <div style="margin-top:1rem;">
+      <input id="asmaSearch" class="input" type="search" placeholder="بحث…" data-i18n-placeholder="search_name" />
+    </div>
+
+    <div id="asmaGrid" class="asma-grid" style="margin-top:1rem;"></div>
+  </div>
+</section>
+
+</main>
+<footer>
+    رمضان+ • وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ<br/>
+<span id="sw-status">متصل</span>
+</footer>
+<!-- 📜 البيانات: 42 دعاءً موزعة على 6 فئات (5-7 لكل فئة) -->
+<script id="duas-data" type="application/json">
+{
+  "categories": [
+    {
+      "id": "rizq",
+      "icon": "🌾",
+      "name": "الرزق",
+      "duas": [
+        {
+          "title": "الكفاية والغِنى",
+          "arabic": "اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ، وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ",
+          "translation": "اللهم اكفني بحلالك عن حرامك، وأغنني بفضلك عمن سواك.",
+          "context": "عند الحاجة أو الضيق المالي",
+          "source": "رواه الترمذي (3563) وحسنه الألباني",
+          "title_en": "Sufficiency and enrichment",
+          "translation_en": "O Allah, suffice me with what You have made lawful instead of what You have made unlawful, and enrich me by Your فضل from all others.",
+          "context_en": ""
+        },
+        {
+          "title": "بركة الرزق",
+          "arabic": "اللَّهُمَّ اجْعَلْ فِي رِزْقِي بَرَكَةً، وَفِي عِلْمِي نَفْعًا، وَفِي أَجَلِي زِيَادَةً",
+          "translation": "اللهم اجعل في رزقي بركة، وفي علمي نفعًا، وفي أجلي زيادة.",
+          "context": "بعد الصلاة",
+          "source": "ذكره البيهقي في شعب الإيمان",
+          "title_en": "Blessing in provision",
+          "translation_en": "O Allah, bless for me what You have provided, and protect me from the punishment of the Fire.",
+          "context_en": ""
+        },
+        {
+          "title": "اللهم ارزقني رزقًا واسعًا",
+          "arabic": "اللَّهُمَّ ارْزُقْنِي رِزْقًا وَاسِعًا حَلَالًا طَيِّبًا مِنْ فَضْلِكَ",
+          "translation": "اللهم ارزقني رزقًا واسعًا حلالًا طيبًا من فضلك.",
+          "context": "في أي وقت",
+          "source": "دعاء مأثور",
+          "title_en": "Abundant provision",
+          "translation_en": "O Allah, grant me abundant, pure and blessed provision.",
+          "context_en": ""
+        },
+        {
+          "title": "ما قُسم لي من رزق",
+          "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنَ الْخَيْرِ كُلِّهِ عَاجِلِهِ وَآجِلِهِ، مَا عَلِمْتُ مِنْهُ وَمَا لَمْ أَعْلَمْ، وَأَعُوذُ بِكَ مِنَ الشَّرِّ كُلِّهِ عَاجِلِهِ وَآجِلِهِ",
+          "translation": "اللهم إني أسألك من الخير كله عاجله وآجله، ما علمت منه وما لم أعلم، وأعوذ بك من الشر كله عاجله وآجله.",
+          "context": "صباحًا ومساءً",
+          "source": "رواه ابن ماجه (3882) وحسنه الألباني",
+          "title_en": "My allotted provision",
+          "translation_en": "O Allah, I ask You for the good of what You have decreed, and the good end in all matters.",
+          "context_en": ""
+        },
+        {
+          "title": "اللهم اجعل أوسع رزقك",
+          "arabic": "اللَّهُمَّ اجْعَلْ أَوْسَعَ رِزْقِكَ عَلَيَّ عِنْدَ كِبَرِ سِنِّي، وَانْقِضَاءِ عُمْرِي",
+          "translation": "اللهم اجعل أوسع رزقك عليّ عند كبر سني، وانقضاء عمري.",
+          "context": "في الدعاء",
+          "source": "رواه الحاكم وصححه",
+          "title_en": "The widest of Your provision",
+          "translation_en": "O Allah, make the widest of Your provision for me at the end of my life, and the best of my deeds at its end.",
+          "context_en": ""
+        }
+      ],
+      "name_en": "Provision"
+    },
+    {
+      "id": "istighfar",
+      "icon": "🌧️",
+      "name": "الاستغفار",
+      "duas": [
+        {
+          "title": "سيد الاستغفار",
+          "arabic": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَىٰ عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ لَكَ بِذَنْبِي، فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",
+          "translation": "اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوع لك بنعمتك عليّ، وأبوع لك بذنبي، فاغفر لي، فإنه لا يغفر الذنوب إلا أنت.",
+          "context": "أفضل دعاء — يقال صباحًا أو مساءً",
+          "source": "رواه البخاري (6306)",
+          "title_en": "Master supplication for forgiveness",
+          "translation_en": "O Allah, You are my Lord; none has the right to be worshipped except You. You created me and I am Your servant... so forgive me, for none forgives sins except You.",
+          "context_en": ""
+        },
+        {
+          "title": "أستغفر الله",
+          "arabic": "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ",
+          "translation": "أستغفر الله وأتوب إليه.",
+          "context": "100 مرة يوميًا",
+          "source": "رواه ابن ماجه (3876) وصححه الألباني",
+          "title_en": "I seek Allah’s forgiveness",
+          "translation_en": "I seek forgiveness from Allah.",
+          "context_en": ""
+        },
+        {
+          "title": "رب اغفر لي",
+          "arabic": "رَبِّ اغْفِرْ لِي وَتُبْ عَلَيَّ إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيمُ",
+          "translation": "رب اغفر لي وتُب عليّ إنك أنت التواب الرحيم.",
+          "context": "بعد الصلاة",
+          "source": "رواه الترمذي (3005) وحسنه",
+          "title_en": "My Lord, forgive me",
+          "translation_en": "My Lord, forgive me and have mercy on me; You are the best of those who show mercy.",
+          "context_en": ""
+        },
+        {
+          "title": "غفران الذنوب",
+          "arabic": "اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي",
+          "translation": "اللهم إنك عفو تحب العفو فاعف عني.",
+          "context": "في العشر الأواخر من رمضان",
+          "source": "رواه ابن ماجه (3850) وصححه الألباني",
+          "title_en": "Forgiveness of sins",
+          "translation_en": "O Allah, forgive my sins, all of them: the small and the great, the first and the last, the open and the hidden.",
+          "context_en": ""
+        },
+        {
+          "title": "توبة نصوح",
+          "arabic": "أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ",
+          "translation": "أستغفر الله العظيم الذي لا إله إلا هو الحي القيوم وأتوب إليه.",
+          "context": "3 مرات بعد كل صلاة",
+          "source": "رواه أبو داود (1517) وحسنه الألباني",
+          "title_en": "Sincere repentance",
+          "translation_en": "O Allah, I repent to You with sincere repentance; accept my repentance and forgive me.",
+          "context_en": ""
+        },
+        {
+          "title": "لا إله إلا الله",
+          "arabic": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ",
+          "translation": "لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير.",
+          "context": "100 مرة يوميًا",
+          "source": "رواه مسلم (2691)",
+          "title_en": "Declaration of faith",
+          "translation_en": "There is no god worthy of worship except Allah.",
+          "context_en": ""
+        },
+        {
+          "title": "سيد الاستغفار",
+          "title_en": "Master supplication for forgiveness",
+          "arabic": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ... فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",
+          "translation_en": "O Allah, You are my Lord; none has the right to be worshipped except You. You created me and I am Your servant... so forgive me, for none forgives sins except You.",
+          "context": "صباحًا ومساءً",
+          "source": "رواه البخاري",
+          "context_en": ""
+        },
+        {
+          "title": "استغفار قصير",
+          "title_en": "Short istighfar",
+          "arabic": "أستغفرُ اللهَ العظيمَ وأتوبُ إليه",
+          "translation_en": "O Allah, forgive me.",
+          "context": "في كل وقت",
+          "source": "",
+          "context_en": ""
+        }
+      ],
+      "name_en": "Forgiveness"
+    },
+    {
+      "id": "himaya",
+      "icon": "🛡️",
+      "name": "الحماية",
+      "duas": [
+        {
+          "title": "حصن المؤمن",
+          "arabic": "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",
+          "translation": "باسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء، وهو السميع العليم.",
+          "context": "3 مرات صباحًا و3 مرات مساءً",
+          "source": "رواه أبو داود (5088) وصححه الألباني",
+          "title_en": "The believer’s fortress",
+          "translation_en": "In the name of Allah with whose name nothing can harm on earth or in heaven, and He is the All-Hearing, All-Knowing.",
+          "context_en": ""
+        },
+        {
+          "title": "أعوذ بكلمات الله",
+          "arabic": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",
+          "translation": "أعوذ بكلمات الله التامات من شر ما خلق.",
+          "context": "عند النزول من المنزل أو الخوف",
+          "source": "رواه مسلم (2708)",
+          "title_en": "Seeking refuge in Allah’s words",
+          "translation_en": "I seek refuge in the perfect words of Allah from the evil of what He has created.",
+          "context_en": ""
+        },
+        {
+          "title": "حَسْبُنَا اللَّهُ",
+          "arabic": "حَسْبِيَ اللَّهُ وَنِعْمَ الْوَكِيلُ",
+          "translation": "حسبنا الله ونعم الوكيل.",
+          "context": "في كل كرب أو ضيق",
+          "source": "القرآن 3:173",
+          "title_en": "Allah is sufficient for us",
+          "translation_en": "Allah is sufficient for us and He is the best disposer of affairs.",
+          "context_en": ""
+        },
+        {
+          "title": "أعوذ بالله العظيم",
+          "arabic": "أَعُوذُ بِاللَّهِ الْعَظِيمِ، وَبِوَجْهِهِ الْكَرِيمِ، وَسُلْطَانِهِ الْقَدِيمِ، مِنَ الشَّيْطَانِ الرَّجِيمِ",
+          "translation": "أعوذ بالله العظيم، وبوجهه الكريم، وسلطانه القديم، من الشيطان الرجيم.",
+          "context": "قبل القراءة أو الدخول للمسجد",
+          "source": "رواه أبو داود (5078) وحسنه الألباني",
+          "title_en": "Seeking refuge in Allah the عظیم",
+          "translation_en": "I seek refuge in Allah the Magnificent, and in His Noble Face, and in His eternal authority from Satan the accursed.",
+          "context_en": ""
+        },
+        {
+          "title": "اللهم إني أعوذ بك",
+          "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْجُبْنِ وَالْبُخْلِ، وَضَلَعِ الدَّيْنِ، وَغَلَبَةِ الرِّجَالِ",
+          "translation": "اللهم إني أعوذ بك من الهم والحزن، والعجز والكسل، والجبن والبخل، وضلع الدين، وغلبة الرجال.",
+          "context": "دعاء مبارك — يقال دبر كل صلاة",
+          "source": "رواه البخاري (6022)",
+          "title_en": "Seeking protection",
+          "translation_en": "O Allah, I seek refuge in You from anxiety and grief, weakness and laziness, miserliness and cowardice, the burden of debts and being overpowered by men.",
+          "context_en": ""
+        },
+        {
+          "title": "يا حي يا قيوم",
+          "arabic": "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ",
+          "translation": "يا حي يا قيوم برحمتك أستغيث.",
+          "context": "في الشدة والكرب",
+          "source": "رواه الترمذي (3523) وحسنه الألباني",
+          "title_en": "Ya Hayyu Ya Qayyum",
+          "translation_en": "O Ever-Living, O Sustainer, by Your mercy I seek relief; set right all my affairs and do not leave me to myself for the blink of an eye.",
+          "context_en": ""
+        },
+        {
+          "title": "أعوذ بكلمات الله",
+          "arabic": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّةِ مِنْ كُلِّ شَيْطَانٍ وَهَامَّةٍ، وَمِنْ كُلِّ عَيْنٍ لَامَّةٍ",
+          "translation": "أعوذ بكلمات الله التامة من كل شيطان وهامة، ومن كل عين لامة.",
+          "context": "للحماية من العين والحسد",
+          "source": "رواه البخاري في الأدب المفرد (1257) وصححه الألباني",
+          "title_en": "Seeking refuge in Allah’s words",
+          "translation_en": "I seek refuge in the perfect words of Allah from the evil of what He has created.",
+          "context_en": ""
+        },
+        {
+          "title": "آية الكرسي",
+          "title_en": "Ayat al-Kursi",
+          "arabic": "اللَّهُ لَا إِلٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ...",
+          "translation_en": "Allah! There is no deity except Him, the Ever-Living, the Sustainer...",
+          "context": "بعد الصلاة وقبل النوم",
+          "source": "سورة البقرة: 255",
+          "context_en": ""
+        },
+        {
+          "title": "المعوذات",
+          "title_en": "The Mu‘awwidhat",
+          "arabic": "قُلْ هُوَ اللَّهُ أَحَدٌ... قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ... قُلْ أَعُوذُ بِرَبِّ النَّاسِ...",
+          "translation_en": "Recite: Say, He is Allah, One; Say, I seek refuge in the Lord of daybreak; Say, I seek refuge in the Lord of mankind.",
+          "context": "صباحًا ومساءً",
+          "source": "الاخلاص والفلق والناس",
+          "context_en": ""
+        }
+      ],
+      "name_en": "Protection"
+    },
+    {
+      "id": "karb",
+      "icon": "🌀",
+      "name": "الكرب",
+      "duas": [
+        {
+          "title": "دعاء المكروب",
+          "arabic": "لَا إِلَهَ إِلَّا اللَّهُ الْعَظِيمُ الْحَلِيمُ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ الْعَرْشِ الْعَظِيمِ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ السَّمَاوَاتِ وَرَبُّ الْأَرْضِ وَرَبُّ الْعَرْشِ الْكَرِيمِ",
+          "translation": "لا إله إلا الله العظيم الحليم، لا إله إلا الله رب العرش العظيم، لا إله إلا الله رب السماوات ورب الأرض ورب العرش الكريم.",
+          "context": "7 مرات — يُفرّج الكرب",
+          "source": "رواه البخاري (6345)، مسلم (2730)",
+          "title_en": "Dua for the distressed",
+          "translation_en": "O Allah, I hope for Your mercy; do not leave me to myself even for the blink of an eye; rectify all my affairs; there is no deity but You.",
+          "context_en": ""
+        },
+        {
+          "title": "اللهم لا سهل",
+          "arabic": "اللَّهُمَّ لَا سَهْلَ إِلَّا مَا جَعَلْتَهُ سَهْلًا، وَأَنْتَ تَجْعَلُ الْحَزْنَ إِذَا شِئْتَ سَهْلًا",
+          "translation": "اللهم لا سهل إلا ما جعلته سهلا، وأنت تجعل الحزن إذا شئت سهلا.",
+          "context": "عند الصعوبات",
+          "source": "رواه ابن حبان وصححه الألباني",
+          "title_en": "Ease in difficulty",
+          "translation_en": "O Allah, nothing is easy except what You make easy, and You make hardship easy if You will.",
+          "context_en": ""
+        }
+      ],
+      "name_en": "Distress"
+    },
+    {
+      "id": "iftar",
+      "icon": "🌙",
+      "name": "الإفطار",
+      "duas": [
+        {
+          "title": "دعاء الإفطار",
+          "arabic": "ذَهَبَ الظَّمَأُ، وَابْتَلَّتِ الْعُرُوقُ، وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ",
+          "translation": "ذهب الظمأ، وابتلت العروق، وثبت الأجر إن شاء الله.",
+          "context": "عند الإفطار",
+          "source": "رواه أبو داود (2357) وحسنه الألباني",
+          "title_en": "Dua at iftar",
+          "translation_en": "O Allah, for You I have fasted, and in You I have believed, and upon Your provision I have broken my fast.",
+          "context_en": ""
+        },
+        {
+          "title": "اللهم لك صمت",
+          "arabic": "اللَّهُمَّ لَكَ صُمْتُ وَعَلَىٰ رِزْقِكَ أَفْطَرْتُ",
+          "translation": "اللهم لك صمت وعلى رزقك أفطرت.",
+          "context": "عند الإفطار",
+          "source": "رواه ابن السني في عمل اليوم والليلة (481) وحسنه الألباني",
+          "title_en": "I fasted for You",
+          "translation_en": "O Allah, for You I have fasted... (iftar supplication).",
+          "context_en": ""
+        }
+      ],
+      "name_en": "Iftar"
+    },
+    {
+      "id": "qadr",
+      "icon": "✨",
+      "name": "ليلة القدر",
+      "duas": [
+        {
+          "title": "دعاء عائشة",
+          "arabic": "اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي",
+          "translation": "اللهم إنك عفو تحب العفو فاعف عني.",
+          "context": "في العشر الأواخر من رمضان — ليالي الـ 21، 23، 25، 27، 29",
+          "source": "رواه ابن ماجه (3850) وصححه الألباني",
+          "title_en": "Aisha’s dua",
+          "translation_en": "O Allah, You are Pardoning and love pardon, so pardon me.",
+          "context_en": ""
+        }
+      ],
+      "name_en": "Laylat al-Qadr"
+    },
+    {
+      "id": "sabah_masa",
+      "icon": "🌅",
+      "name": "أذكار الصباح والمساء",
+      "name_en": "Morning & Evening",
+      "duas": [
+        {
+          "title": "ذكر الصباح",
+          "title_en": "Morning remembrance",
+          "arabic": "أَصْبَحْنَا وَأَصْبَحَ المُلْكُ لِلَّهِ...",
+          "translation_en": "We have entered a new morning and with it all dominion belongs to Allah...",
+          "context": "الصباح",
+          "source": "",
+          "context_en": ""
+        },
+        {
+          "title": "ذكر المساء",
+          "title_en": "Evening remembrance",
+          "arabic": "أَمْسَيْنَا وَأَمْسَى المُلْكُ لِلَّهِ...",
+          "translation_en": "We have entered a new evening and with it all dominion belongs to Allah...",
+          "context": "المساء",
+          "source": "",
+          "context_en": ""
+        }
+      ]
+    },
+    {
+      "id": "walidayn",
+      "icon": "👪",
+      "name": "للوالدين",
+      "name_en": "Parents",
+      "duas": [
+        {
+          "title": "دعاء للوالدين",
+          "title_en": "Dua for parents",
+          "arabic": "رَّبِّ اغْفِرْ لِي وَلِوَالِدَيَّ وَارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا",
+          "translation_en": "My Lord, forgive me and my parents, and have mercy upon them.",
+          "context": "في كل وقت",
+          "source": "مستنبط من القرآن",
+          "context_en": ""
+        }
+      ]
+    },
+    {
+      "id": "ilm",
+      "icon": "📚",
+      "name": "طلب العلم",
+      "name_en": "Knowledge",
+      "duas": [
+        {
+          "title": "زيادة العلم",
+          "title_en": "Increase in knowledge",
+          "arabic": "رَّبِّ زِدْنِي عِلْمًا",
+          "translation_en": "My Lord, increase me in knowledge.",
+          "context": "عند الدراسة",
+          "source": "طه: 114",
+          "context_en": ""
+        },
+        {
+          "title": "علم نافع",
+          "title_en": "Beneficial knowledge",
+          "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا وَرِزْقًا طَيِّبًا وَعَمَلًا مُتَقَبَّلًا",
+          "translation_en": "O Allah, I ask You for beneficial knowledge, good provision, and accepted deeds.",
+          "context": "بعد الفجر",
+          "source": "",
+          "context_en": ""
+        }
+      ]
+    },
+    {
+      "id": "sihha",
+      "icon": "🩺",
+      "name": "الصحة والعافية",
+      "name_en": "Health",
+      "duas": [
+        {
+          "title": "دعاء العافية",
+          "title_en": "Dua for well-being",
+          "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ العَفْوَ وَالعَافِيَةَ فِي الدُّنْيَا وَالآخِرَةِ",
+          "translation_en": "O Allah, I ask You for pardon and well-being in this world and the Hereafter.",
+          "context": "صباحًا ومساءً",
+          "source": "",
+          "context_en": ""
+        }
+      ]
+    },
+    {
+      "id": "safar",
+      "icon": "🧳",
+      "name": "السفر",
+      "name_en": "Travel",
+      "duas": [
+        {
+          "title": "دعاء السفر",
+          "title_en": "Travel dua",
+          "arabic": "سُبْحَانَ الَّذِي سَخَّرَ لَنَا هٰذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ...",
+          "translation_en": "Glory be to the One who subjected this to us... O Allah, we ask You for righteousness and piety on this journey.",
+          "context": "عند الركوب",
+          "source": "",
+          "context_en": ""
+        }
+      ]
+    },
+    {
+      "id": "shukr",
+      "icon": "🙏",
+      "name": "الشكر والرضا",
+      "name_en": "Gratitude",
+      "duas": [
+        {
+          "title": "الحمد لله على كل حال",
+          "title_en": "Praise be to Allah in all circumstances",
+          "arabic": "الحمدُ للهِ على كلِّ حال",
+          "translation_en": "Praise be to Allah in all circumstances.",
+          "context": "عند السراء والضراء",
+          "source": "",
+          "context_en": ""
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script>
+
+    // 🌙 رمضان+ • النسخة العربية الاحترافية
+    // ————————————————————————————————————————
+    // ▼ تحميل الشعار/التوقيع: يتم عبر logo.png و signature.png (بدون تضمين مباشر)
+// ▼ البيانات
+    const DUAS = JSON.parse(document.getElementById('duas-data').textContent);
+    let currentCategory = 'rizq';
+    let currentDuaIndex = 0;
+
+    // ▼ عناصر DOM
+    const DOM = {
+      categoriesGrid: document.getElementById('categories-grid'),
+      duaList: document.getElementById('dua-list'),
+      duaSearch: document.getElementById('dua-search'),
+      duaPrev: document.getElementById('dua-prev'),
+      duaNext: document.getElementById('dua-next'),
+      duaText: document.getElementById('dua-text'),
+      duaTitle: document.getElementById('dua-title'),
+      duaTranslation: document.getElementById('dua-translation'),
+      duaContext: document.getElementById('dua-context'),
+      duaSource: document.getElementById('dua-source'),
+      copyBtn: document.getElementById('copy-btn'),
+      shareBtn: document.getElementById('share-btn'),
+      dailyDua: document.getElementById('daily-dua'),
+
+      todayHijri: document.getElementById('today-hijri'),
+      todayGreg: document.getElementById('today-greg'),
+      nextPrayerName: document.getElementById('next-prayer-name'),
+      nextPrayerAt: document.getElementById('next-prayer-at'),
+      nextPrayerCountdown: document.getElementById('next-prayer-countdown'),
+      dashDuaOpen: document.getElementById('open-dua-of-day'),
+
+      location: document.getElementById('location'),
+      prayerList: document.getElementById('prayer-list'),
+      refreshBtn: document.getElementById('refresh-btn'),
+      notifBtn: document.getElementById('enable-notif'),
+      notifStatus: document.getElementById('notif-status'),
+      swStatus: document.getElementById('sw-status')
+    };
+
+    // ▼ تهيئة
+    
+    /* =========================
+       🌍 i18n (AR/EN) — ترجمة كاملة
+       ========================= */
+    const I18N = {
+      ar: {
+        app_subtitle: "ذكرٌ ينيرُ اليوم",
+        credit_line: "تطوير: عدلان بلوام — مدير البحث والتطوير | شركة إينوياتك للسيبرنيتك الحيوية – الجزائر",
+        nav_dua: "أدعية",
+        nav_calendar: "تقويم",
+        nav_prayer: "أوقات",
+                nav_azkar: "أذكار",
+        nav_tasbih: "مسبحة",
+        nav_asma: "الأسماء الحسنى",
+        nav_prayer_full: "أوقات الصلاة",
+        nav_azkar_full: "الأذكار",
+        nav_tasbih_full: "المسبحة",
+        nav_asma_full: "أسماء الله الحسنى",
+        quick_access: "وصول سريع",
+        quick_access_sub: "انتقل بسرعة إلى وحدات التطبيق",
+nav_notif: "إشعارات",
+        prayer_title: "أوقات الصلاة اليوم",
+        today_hijri: "تاريخ اليوم (هجري)",
+        today_greg: "تاريخ اليوم (ميلادي)",
+        next_prayer: "الصلاة القادمة",
+        location_label: "الموقع",
+        dua_of_day: "دعاء اليوم",
+        open_in_duas: "عرض داخل الأدعية",
+        refresh: "تحديث",
+        loading: "جارٍ التحميل…",
+        loaded: "✅ تم التحميل",
+        offline_approx: "⚠️ دون اتصال — أوقات تقريبية",
+        source_prefix: "المصدر: ",
+        next_at: "الساعة ",
+        remaining: "متبقي",
+        settings: "إعدادات",
+        dua_choose_category: "اختر الفئة",
+        dua_search_placeholder: "ابحث في الأدعية…",
+        copy: "نسخ",
+        share: "مشاركة",
+        prev: "السابق",
+        next: "التالي",
+        source_prefix: "المصدر: ",
+                // --- Azkar / Tasbih / Asma ---
+        azkar_title: "الأذكار",
+        azkar_hint: "اختر فئة الأذكار ثم تصفّح وشارك ما ينفعك.",
+        azkar_morning: "أذكار الصباح",
+        azkar_evening: "أذكار المساء",
+        azkar_sleep: "أذكار النوم",
+        azkar_wake: "أذكار الاستيقاظ",
+        azkar_after_prayer: "أذكار بعد الصلاة",
+        azkar_general: "أذكار متفرقة",
+        azkar_search_placeholder: "ابحث في الأذكار…",
+        tasbih_title: "المسبحة (عداد الذكر)",
+        tasbih_hint: "اضغط للتسبيح — يتم الحفظ تلقائياً.",
+        tasbih_select_dhikr: "اختر الذكر",
+        tasbih_custom: "ذكر مخصص",
+        tasbih_target: "الهدف",
+        tasbih_count: "العدد",
+        tasbih_reset: "تصفير",
+        tasbih_save: "حفظ",
+        asma_title: "أسماء الله الحسنى",
+        asma_hint: "تأمّل الأسماء الحسنى وتدبّر معانيها.",
+        asma_search_placeholder: "ابحث في الأسماء…",
+view_all_duas: "عرض الأدعية",
+      },
+      en: {
+        app_subtitle: "A daily light of remembrance",
+        credit_line: "Developed by Adlane Belouam — Research & Development Director | INOIATECH Biocybernetics – Algeria",
+        nav_dua: "Duas",
+        nav_calendar: "Calendar",
+        nav_prayer: "Prayer",
+                nav_azkar: "Azkar",
+        nav_tasbih: "Tasbih",
+        nav_asma: "Asma ul-Husna",
+        nav_prayer_full: "Prayer Times",
+        nav_azkar_full: "Azkar",
+        nav_tasbih_full: "Tasbih Counter",
+        nav_asma_full: "99 Names of Allah",
+        quick_access: "Quick access",
+        quick_access_sub: "Jump quickly to app modules",
+nav_notif: "Alerts",
+        prayer_title: "Today's Prayer Times",
+        today_hijri: "Today's Date (Hijri)",
+        today_greg: "Today's Date (Gregorian)",
+        next_prayer: "Next Prayer",
+        location_label: "Location",
+        dua_of_day: "Dua of the Day",
+        open_in_duas: "Open in Duas",
+        refresh: "Refresh",
+        loading: "Loading…",
+        loaded: "✅ Loaded",
+        offline_approx: "⚠️ Offline — approximate times",
+        source_prefix: "Source: ",
+        next_at: "At ",
+        remaining: "Remaining",
+        settings: "Settings",
+        dua_choose_category: "Choose a category",
+        dua_search_placeholder: "Search in duas…",
+        copy: "Copy",
+        share: "Share",
+        prev: "Prev",
+        next: "Next",
+        source_prefix: "Source: ",
+                // --- Azkar / Tasbih / Asma ---
+        azkar_title: "Azkar",
+        azkar_hint: "Choose a category, then browse and share what benefits you.",
+        azkar_morning: "Morning Azkar",
+        azkar_evening: "Evening Azkar",
+        azkar_sleep: "Before Sleep",
+        azkar_wake: "After Waking",
+        azkar_after_prayer: "After Prayer",
+        azkar_general: "General Azkar",
+        azkar_search_placeholder: "Search azkar…",
+        tasbih_title: "Tasbih (Dhikr Counter)",
+        tasbih_hint: "Tap to count — saved automatically.",
+        tasbih_select_dhikr: "Select dhikr",
+        tasbih_custom: "Custom dhikr",
+        tasbih_target: "Target",
+        tasbih_count: "Count",
+        tasbih_reset: "Reset",
+        tasbih_save: "Save",
+        asma_title: "Asma ul-Husna",
+        asma_hint: "Reflect on the Beautiful Names of Allah.",
+        asma_search_placeholder: "Search names…",
+view_all_duas: "Browse duas",
+      }
+    };
+
+    let CURRENT_LANG = (localStorage.getItem('raya_lang') || 'ar');
+// Always default to Arabic on first-ever open (until user explicitly changes language)
+const __userSetLang = (localStorage.getItem('raya_lang_user_set') === '1');
+if (!__userSetLang) {
+  CURRENT_LANG = 'ar';
+  localStorage.setItem('raya_lang', 'ar');
+}
+    function t(key){
+      return (I18N[CURRENT_LANG] && I18N[CURRENT_LANG][key]) || (I18N.ar[key] || key);
+    }
+
+    function applyLang(lang){
+      CURRENT_LANG = (lang === 'en') ? 'en' : 'ar';
+      localStorage.setItem('raya_lang', CURRENT_LANG);
+
+      // direction
+      document.documentElement.lang = CURRENT_LANG;
+      document.documentElement.dir = (CURRENT_LANG === 'en') ? 'ltr' : 'rtl';
+
+      // toggle label
+      const btn = document.getElementById('lang-toggle');
+      if (btn) btn.textContent = (CURRENT_LANG === 'en') ? 'AR' : 'EN';
+
+      // subtitle
+      const subtitle = document.querySelector('.subtitle');
+      if (subtitle) subtitle.textContent = t('app_subtitle');
+
+      // update i18n nodes
+      document.querySelectorAll('[data-i18n]').forEach(el=>{
+        const k = el.getAttribute('data-i18n');
+        el.textContent = t(k);
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{
+        const k = el.getAttribute('data-i18n-placeholder');
+        el.setAttribute('placeholder', t(k));
+      });
+
+      // nav labels
+      const navMap = [
+        ['dua','nav_dua'],
+        ['calendar','nav_calendar'],
+        ['horaires','nav_prayer'],
+        ['rappels','nav_notif'],
+      ];
+      navMap.forEach(([tab,key])=>{
+        const a = document.querySelector(`nav a[data-tab="${tab}"] span:last-child`);
+        if (a) a.textContent = t(key);
+      });
+
+      // re-render prayer list and daily dua (language sensitive)
+      try { renderPrayerList(LAST_PRAYER_TIMINGS); } catch(e){}
+      try { renderDashboardDua(); } catch(e){}
+      try { updateDashboardDates(); } catch(e){}
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // language
+      applyLang(CURRENT_LANG);
+      document.getElementById('lang-toggle')?.addEventListener('click', () => {
+        // Mark that the user has explicitly chosen a language
+        localStorage.setItem('raya_lang_user_set','1');
+        applyLang(CURRENT_LANG === 'en' ? 'ar' : 'en');
+      });
+
+      // dashboard
+      updateDashboardDates();
+      setInterval(updateDashboardDates, 60*1000);
+
+      document.getElementById('open-dua-of-day')?.addEventListener('click', () => {
+        const picked = window.__DUA_OF_DAY__;
+        if (!picked) return;
+        location.hash = '#dua';
+        setTimeout(() => {
+          try {
+            currentCategory = picked.catId;
+            currentDuaIndex = picked.index;
+            loadDua(picked.catId, picked.index);
+          } catch(e){}
+        }, 50);
+      });
+
+      renderCategories();
+      // dua list/search
+      DOM.duaSearch?.addEventListener('input', (e)=>{
+        renderDuaList(currentCategory, e.target.value);
+      });
+      DOM.duaPrev?.addEventListener('click', goPrevDua);
+      DOM.duaNext?.addEventListener('click', goNextDua);
+      setDailyDua();
+      fetchPrayerTimes();
+      // init extra modules (safe)
+      try{ initNourModules(); }catch(err){ console.warn('initNourModules error', err); }
+
+      // التنقل (روابط أسفل الصفحة + دعم #hash)
+      function activateTab(tabId){
+        if(!tabId) tabId = 'horaires';
+        document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+        document.getElementById(tabId)?.classList.add('active');
+        document.querySelectorAll('nav a').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll(`nav a[data-tab="${tabId}"]`).forEach(a => a.classList.add('active'));
+
+        // Lazy render / refresh per module (prevents "empty" screens)
+        try{
+          if(tabId === 'calendar' && typeof renderCalendarMonth === 'function') renderCalendarMonth();
+          if(tabId === 'dua'){
+            if(typeof renderCategories === 'function') renderCategories();
+            if(typeof loadDua === 'function') loadDua(currentCategory || 'rizq', currentDuaIndex || 0);
+            if(typeof renderDuaList === 'function') renderDuaList(currentCategory || 'rizq', document.getElementById('dua-search')?.value || '');
+          }
+          if(tabId === 'azkar' && typeof renderAzkar === 'function') renderAzkar();
+          if(tabId === 'tasbih' && typeof renderTasbihState === 'function') renderTasbihState();
+          if(tabId === 'asma' && typeof renderAsma === 'function') renderAsma(document.getElementById('asmaSearch')?.value || '');
+        }catch(e){
+          console.warn('Tab render error:', tabId, e);
+        }
+      }
+
+      document.querySelectorAll('nav a').forEach(a => {
+        a.addEventListener('click', (e) => {
+          const tab = a.dataset.tab;
+          if (tab) {
+            e.preventDefault();
+            history.replaceState(null, '', `#${tab}`);
+            activateTab(tab);
+          }
+        });
+      });
+
+      
+      // Quick module buttons (dashboard)
+      document.querySelectorAll('[data-go]').forEach(btn=>{
+        btn.addEventListener('click', ()=>{
+          const tab = btn.getAttribute('data-go');
+          if(!tab) return;
+          history.replaceState(null,'',`#${tab}`);
+          activateTab(tab);
+        });
+      });
+
+window.addEventListener('hashchange', () => {
+        const tab = (location.hash || '').replace('#','');
+        if(tab) activateTab(tab);
+      });
+
+      activateTab('horaires');
+      // optional deep link after initial paint
+      setTimeout(()=>{ const tab=(location.hash||'').replace('#',''); if(tab) activateTab(tab); },0);
+// الأزرار
+      DOM.copyBtn?.addEventListener('click', copyDua);
+      DOM.shareBtn?.addEventListener('click', shareDua);
+      DOM.refreshBtn?.addEventListener('click', fetchPrayerTimes);
+      DOM.notifBtn?.addEventListener('click', requestNotificationPermission);
+    });
+
+    // ▼ واجهة المستخدم
+    function renderCategories() {
+      if (!DUAS?.categories || !DOM.categoriesGrid) return;
+      
+      DOM.categoriesGrid.innerHTML = DUAS.categories.map(cat => `
+        <div class="category-card" data-category="${cat.id}">
+          <div class="category-icon">${cat.icon}</div>
+          <div class="category-name">${(CURRENT_LANG==="en" && cat.name_en) ? cat.name_en : cat.name}</div>
+          <div class="category-count">(${cat.duas.length}) ${(CURRENT_LANG==="en") ? "duas" : "أدعية"}</div>
+        </div>
+      `).join('');
+      
+      document.querySelectorAll('.category-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const catId = card.dataset.category;
+          currentCategory = catId;
+          currentDuaIndex = 0;
+          loadDua(catId, 0);
+          renderDuaList(catId, DOM.duaSearch?.value || '');
+          document.querySelectorAll('.category-card').forEach(c => c.classList.remove('active'));
+          card.classList.add('active');
+        });
+      });
+      
+      document.querySelector('.category-card')?.classList.add('active');
+      // initial
+      loadDua(currentCategory, 0);
+      renderDuaList(currentCategory, '');
+    }
+
+    function loadDua(categoryId, index) {
+      const category = DUAS.categories.find(c => c.id === categoryId);
+      if (!category || !category.duas[index]) return;
+      
+      const dua = category.duas[index];
+      currentDuaIndex = index;
+      
+      if (DOM.duaText) DOM.duaText.textContent = dua.arabic || '—';
+      if (DOM.duaTitle) DOM.duaTitle.textContent = ((CURRENT_LANG==='en' && dua.title_en) ? dua.title_en : (dua.title || '—'));
+      if (DOM.duaTranslation) DOM.duaTranslation.textContent = ((CURRENT_LANG==='en') ? (dua.translation_en || dua.translation || '') : (dua.translation || dua.translation_en || ''));
+      if (DOM.duaContext) {
+        DOM.duaContext.textContent = dua.context || '';
+        DOM.duaContext.style.display = dua.context ? 'block' : 'none';
+      }
+      if (DOM.duaSource) DOM.duaSource.textContent = dua.source ? `${t('source_prefix')}${dua.source}` : '';
+    }
+
+
+    function renderDuaList(categoryId, filterText=''){
+      const category = DUAS.categories.find(c => c.id === categoryId);
+      if(!category || !DOM.duaList) return;
+      const ft = (filterText||'').trim().toLowerCase();
+      const items = category.duas
+        .map((d, idx)=>({d, idx}))
+        .filter(({d})=>{
+          if(!ft) return true;
+          const hay = [
+            d.title, d.title_en, d.arabic, d.translation, d.translation_en
+          ].filter(Boolean).join(' ').toLowerCase();
+          return hay.includes(ft);
+        });
+
+      DOM.duaList.innerHTML = items.map(({d, idx})=>`
+        <div class="dua-item ${idx===currentDuaIndex?'active':''}" data-idx="${idx}">
+          <div class="dua-item-title">${(CURRENT_LANG==='en' && d.title_en) ? d.title_en : (d.title||'—')}</div>
+          <div class="dua-item-badge">${idx+1}/${category.duas.length}</div>
+        </div>
+      `).join('') || `<div style="opacity:.75; padding:.7rem .9rem;">${(CURRENT_LANG==='en') ? 'No results' : 'لا توجد نتائج'}</div>`;
+
+      DOM.duaList.querySelectorAll('.dua-item').forEach(el=>{
+        el.addEventListener('click', ()=>{
+          const idx = parseInt(el.dataset.idx,10);
+          if(Number.isFinite(idx)){
+            loadDua(categoryId, idx);
+            renderDuaList(categoryId, DOM.duaSearch?.value || '');
+          }
+        });
+      });
+    }
+
+    function goPrevDua(){
+      const category = DUAS.categories.find(c => c.id === currentCategory);
+      if(!category) return;
+      const nextIdx = (currentDuaIndex - 1 + category.duas.length) % category.duas.length;
+      loadDua(currentCategory, nextIdx);
+      renderDuaList(currentCategory, DOM.duaSearch?.value || '');
+    }
+    function goNextDua(){
+      const category = DUAS.categories.find(c => c.id === currentCategory);
+      if(!category) return;
+      const nextIdx = (currentDuaIndex + 1) % category.duas.length;
+      loadDua(currentCategory, nextIdx);
+      renderDuaList(currentCategory, DOM.duaSearch?.value || '');
+    }
+
+
+    // ▼ نسخ / مشاركة
+    async function copyDua() {
+      const text = `${DOM.duaText.textContent}\n\n${DOM.duaTranslation.textContent}\n${DOM.duaContext.textContent}\n${DOM.duaSource.textContent}`;
+      try {
+        await navigator.clipboard.writeText(text.trim());
+      } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      const btn = DOM.copyBtn;
+      const orig = btn.innerHTML;
+      btn.innerHTML = '✓ نُسخ !';
+      setTimeout(() => { btn.innerHTML = orig; }, 1500);
+    }
+
+    async function shareDua() {
+      const data = {
+        title: 'رمضان+',
+        text: `${DOM.duaTranslation.textContent}\n\n${DOM.duaText.textContent}\n\n— رمضان+`,
+        url: location.href
+      };
+      if (navigator.share) {
+        try { await navigator.share(data); } catch (e) {}
+      } else {
+        await copyDua();
+      }
+    }
+
+    // ▼ تذكير اليوم
+    
+    function getAllDuasFlat(){
+      const flat = [];
+      (DUAS.categories||[]).forEach(cat=>{
+        (cat.duas||[]).forEach((d, idx)=>{
+          flat.push({catId: cat.id, index: idx, cat, dua: d});
+        });
+      });
+      return flat;
+    }
+
+    function pickDuaOfDay(){
+      const flat = getAllDuasFlat();
+      if (!flat.length) return null;
+      const now = new Date();
+      // deterministic per day
+      const seed = now.getFullYear()*10000 + (now.getMonth()+1)*100 + now.getDate();
+      const i = seed % flat.length;
+      return flat[i];
+    }
+
+    function renderDashboardDua(){
+      const picked = pickDuaOfDay();
+      if (!picked) return;
+      const d = picked.dua;
+      const title = (CURRENT_LANG==='en' && d.title_en) ? d.title_en : (d.title||'—');
+      const translation = (CURRENT_LANG==='en') ? (d.translation_en || d.translation || '') : (d.translation || d.translation_en || '');
+      const snippet = (d.arabic||'').slice(0, 120) + ((d.arabic||'').length>120 ? '…' : '');
+      const dashTitle = document.getElementById('dash-dua-title');
+      const dashText = document.getElementById('dash-dua-text');
+      const dashMeta = document.getElementById('dash-dua-meta');
+      if (dashTitle) dashTitle.textContent = title;
+      if (dashText) dashText.textContent = snippet;
+      if (dashMeta) dashMeta.textContent = d.context || '';
+      // keep for open
+      window.__DUA_OF_DAY__ = {catId: picked.catId, index: picked.index};
+      // also set the small daily dua (old place)
+      if (DOM.dailyDua) DOM.dailyDua.textContent = title;
+      const small = DOM.dailyDua?.nextElementSibling;
+      if (small) small.textContent = d.context || '';
+    }
+
+    function setDailyDua() {
+      renderDashboardDua();
+    }
+
+
+
+    /* =========================
+       🕌 Dashboard helpers
+       ========================= */
+    let LAST_PRAYER_TIMINGS = null;
+    let countdownTimer = null;
+
+    const fmtGregAr = new Intl.DateTimeFormat('ar-DZ', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+    const fmtGregEn = new Intl.DateTimeFormat('en-GB', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+
+    const fmtHijriAr = new Intl.DateTimeFormat('ar-SA-u-ca-islamic', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+    const fmtHijriEn = new Intl.DateTimeFormat('en-US-u-ca-islamic', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+
+    function updateDashboardDates(){
+      const now = new Date();
+      if (DOM.todayGreg) DOM.todayGreg.textContent = (CURRENT_LANG==='en' ? fmtGregEn : fmtGregAr).format(now);
+      if (DOM.todayHijri) DOM.todayHijri.textContent = (CURRENT_LANG==='en' ? fmtHijriEn : fmtHijriAr).format(now);
+    }
+
+    function parseTimeToDate(hhmm){
+      if (!hhmm) return null;
+      const clean = String(hhmm).trim().replace(/\s*\(.*\)/,'');
+      const parts = clean.split(':');
+      if (parts.length < 2) return null;
+      const h = parseInt(parts[0],10), m = parseInt(parts[1],10);
+      if (Number.isNaN(h) || Number.isNaN(m)) return null;
+      const now = new Date();
+      return new Date(now.getFullYear(), now.getMonth(), now.getDate(), h, m, 0, 0);
+    }
+
+    function getNextPrayer(prayers){
+      const now = new Date();
+      for (const p of prayers){
+        const dt = parseTimeToDate(p.time);
+        if (dt && dt > now) return { ...p, dt };
+      }
+      // if none, next is tomorrow's first
+      const first = prayers[0];
+      const dt = parseTimeToDate(first.time);
+      if (!dt) return null;
+      const tomorrow = new Date(dt.getTime() + 24*60*60*1000);
+      return { ...first, dt: tomorrow };
+    }
+
+    function formatCountdown(ms){
+      if (ms < 0) ms = 0;
+      const total = Math.floor(ms/1000);
+      const hh = Math.floor(total/3600);
+      const mm = Math.floor((total%3600)/60);
+      const ss = total%60;
+      const pad = (n)=> String(n).padStart(2,'0');
+      return `${pad(hh)}:${pad(mm)}:${pad(ss)}`;
+    }
+
+    function renderPrayerList(t){
+      if (!DOM.prayerList) return;
+      if (!t){
+        DOM.prayerList.innerHTML = '';
+        return;
+      }
+      const items = [
+        { key:'Imsak', ar:'إمساك', en:'Imsak', time: t.Imsak },
+        { key:'Fajr', ar:'الفجر', en:'Fajr', time: t.Fajr },
+        { key:'Dhuhr', ar:'الظهر', en:'Dhuhr', time: t.Dhuhr },
+        { key:'Asr', ar:'العصر', en:'Asr', time: t.Asr },
+        { key:'Maghrib', ar:'المغرب', en:'Maghrib', time: t.Maghrib, iftar:true },
+        { key:'Isha', ar:'العشاء', en:'Isha', time: t.Isha },
+      ];
+      DOM.prayerList.innerHTML = items.map(p => `
+        <div class="prayer-item ${p.iftar ? 'iftar':''}">
+          <span>${(CURRENT_LANG==='en') ? p.en : p.ar}</span>
+          <strong>${p.time || '—'}</strong>
+        </div>
+      `).join('');
+      startCountdown(items);
+    }
+
+    function startCountdown(items){
+      if (!DOM.nextPrayerName || !DOM.nextPrayerCountdown || !DOM.nextPrayerAt) return;
+      if (countdownTimer) clearInterval(countdownTimer);
+
+      function tick(){
+        const next = getNextPrayer(items.filter(x=>x.key!=='Imsak'));
+        if (!next){
+          DOM.nextPrayerName.textContent = '—';
+          DOM.nextPrayerCountdown.textContent = '—';
+          DOM.nextPrayerAt.textContent = '—';
+          return;
+        }
+        DOM.nextPrayerName.textContent = (CURRENT_LANG==='en') ? next.en : next.ar;
+        const ms = next.dt - new Date();
+        DOM.nextPrayerCountdown.textContent = formatCountdown(ms);
+        const atLabel = (CURRENT_LANG==='en') ? `${t('next_at')}${next.time}` : `الساعة ${next.time}`;
+        DOM.nextPrayerAt.textContent = `${t('remaining')}: ${formatCountdown(ms)} • ${atLabel}`;
+        if (ms <= 1000){
+          // refresh list at prayer boundary
+          try { fetchPrayerTimes(); } catch(e){}
+        }
+      }
+      tick();
+      countdownTimer = setInterval(tick, 1000);
+    }
+
+    // ▼ أوقات الصلاة
+    async function fetchPrayerTimes() {
+      if (!DOM.prayerList) return;
+      if (DOM.location) DOM.location.textContent = t('loading');
+
+      try {
+        const pos = await new Promise((res, rej) => {
+          if (!navigator.geolocation) return rej(new Error('no geo'));
+          navigator.geolocation.getCurrentPosition(res, rej, { timeout: 8000 });
+        });
+
+        const url = `https://api.aladhan.com/v1/timings?latitude=${pos.coords.latitude}&longitude=${pos.coords.longitude}&method=4`;
+        const res = await fetch(url);
+        const data = await res.json();
+        const tmg = data?.data?.timings;
+
+        LAST_PRAYER_TIMINGS = tmg;
+        if (DOM.location) DOM.location.textContent = t('loaded');
+
+        if (tmg) renderPrayerList(tmg);
+      } catch (err) {
+        if (DOM.location) DOM.location.textContent = t('offline_approx');
+        // fallback (approx) — keep full set for countdown
+        const approx = { Imsak:"05:05", Fajr:"05:15", Dhuhr:"12:45", Asr:"16:15", Maghrib:"18:43", Isha:"19:53" };
+        LAST_PRAYER_TIMINGS = approx;
+        renderPrayerList(approx);
+      }
+    }
+
+    // ▼ الإشعارات
+    function requestNotificationPermission() {
+      if (Notification.permission === 'granted') {
+        DOM.notifStatus.textContent = "✅ مُفعّل";
+      } else if (Notification.permission !== 'denied') {
+        Notification.requestPermission().then(p => {
+          DOM.notifStatus.textContent = p === 'granted' ? "✅ مُفعّل" : "❌ مرفوض";
+        });
+      }
+    }
+  
+
+    /* =========================
+       ✅ أدعية: إعدادات إظهار/إخفاء الفئات
+       ========================= */
+    const DUA_PREFS_KEY = 'raya_dua_visible_categories_v1';
+
+    function loadVisibleCategoryIds() {
+      try {
+        const raw = localStorage.getItem(DUA_PREFS_KEY);
+        const parsed = raw ? JSON.parse(raw) : null;
+        if (Array.isArray(parsed) && parsed.length) return new Set(parsed);
+      } catch(e) {}
+      // افتراضياً: كل الفئات
+      return new Set((DUAS?.categories || []).map(c => c.id));
+    }
+
+    let visibleCategoryIds = loadVisibleCategoryIds();
+
+    function saveVisibleCategoryIds(setObj) {
+      try { localStorage.setItem(DUA_PREFS_KEY, JSON.stringify(Array.from(setObj))); } catch(e) {}
+    }
+
+    // إعادة تعريف renderCategories بحيث تحترم إعدادات المستخدم
+    if (typeof renderCategories === 'function') {
+      const _renderCategoriesOriginal = renderCategories;
+      renderCategories = function() {
+        if (!DUAS?.categories || !DOM.categoriesGrid) return;
+
+        // لو المستخدم أخفى كل شيء بالخطأ → نرجع نظهر الكل
+        const allIds = new Set(DUAS.categories.map(c => c.id));
+        const anySelected = Array.from(visibleCategoryIds).some(id => allIds.has(id));
+        const cats = anySelected ? DUAS.categories.filter(c => visibleCategoryIds.has(c.id)) : DUAS.categories;
+
+        DOM.categoriesGrid.innerHTML = cats.map(cat => `
+          <div class="category-card" data-category="${cat.id}">
+            <div class="category-icon">${cat.icon}</div>
+            <div class="category-name">${(CURRENT_LANG==="en" && cat.name_en) ? cat.name_en : cat.name}</div>
+            <div class="category-count">(${cat.duas.length}) ${(CURRENT_LANG==="en") ? "duas" : "أدعية"}</div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.category-card').forEach(card => {
+          card.addEventListener('click', () => {
+            const catId = card.dataset.category;
+            currentCategory = catId;
+            currentDuaIndex = 0;
+            loadDua(catId, 0);
+          renderDuaList(catId, DOM.duaSearch?.value || '');
+          });
+        });
+      };
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add('show');
+      el.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('show');
+      el.setAttribute('aria-hidden', 'true');
+    }
+
+    function initDuaPrefsModal() {
+      const btn = document.getElementById('dua-settings-btn');
+      const modal = document.getElementById('dua-modal');
+      const list = document.getElementById('dua-prefs-list');
+      const saveBtn = document.getElementById('dua-prefs-save');
+      if (!btn || !modal || !list || !saveBtn || !DUAS?.categories) return;
+
+      function renderPrefs() {
+        list.innerHTML = DUAS.categories.map(cat => {
+          const checked = visibleCategoryIds.has(cat.id) ? 'checked' : '';
+          return `
+            <div class="pref-row">
+              <label>
+                <input type="checkbox" data-cat="${cat.id}" ${checked}>
+                <span>${cat.icon} ${cat.name}</span>
+              </label>
+              <span style="opacity:.75;font-size:12px">(${cat.duas.length})</span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      btn.addEventListener('click', () => {
+        renderPrefs();
+        openModal('dua-modal');
+      });
+
+      modal.addEventListener('click', (e) => {
+        const target = e.target;
+        const closeId = target?.getAttribute?.('data-close');
+        if (closeId) closeModal(closeId);
+      });
+
+      saveBtn.addEventListener('click', () => {
+        const next = new Set();
+        list.querySelectorAll('input[type="checkbox"][data-cat]').forEach(chk => {
+          if (chk.checked) next.add(chk.dataset.cat);
+        });
+        // لو لم يحدد أي فئة: نحتفظ بالقديم حتى لا يختفي كل شيء
+        if (next.size === 0) return closeModal('dua-modal');
+
+        visibleCategoryIds = next;
+        saveVisibleCategoryIds(visibleCategoryIds);
+        closeModal('dua-modal');
+        if (typeof renderCategories === 'function') renderCategories();
+      });
+    }
+
+    /* =========================
+       ✅ التقويم: عرض شهري (ميلادي + هجري)
+       ========================= */
+    const HOLIDAYS_HIJRI = {
+      "1-1": "رأس السنة الهجرية",
+      "1-10": "عاشوراء",
+      "3-12": "المولد النبوي",
+      "7-27": "الإسراء والمعراج",
+      "8-15": "النصف من شعبان",
+      "9-1": "بداية رمضان",
+      "9-27": "ليلة القدر (تقريباً)",
+      "10-1": "عيد الفطر",
+      "12-9": "يوم عرفة",
+      "12-10": "عيد الأضحى"
+    };
+
+    const AR_DOW = ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+
+    // 🔢 Hijri conversion (تجنّب NaN مع الأرقام العربية)
+    // نستخدم formatter بالأرقام الإنجليزية لاستخراج الأجزاء كأرقام، ثم نعرضها بالعربية
+    const fmtHijriPartsNum = new Intl.DateTimeFormat('en-US-u-ca-islamic', { day: 'numeric', month: 'numeric', year: 'numeric' });
+    const fmtHijriDisplay = new Intl.DateTimeFormat('ar-SA-u-ca-islamic', { day: 'numeric', month: 'long', year: 'numeric' });
+    const fmtGregMonth = new Intl.DateTimeFormat('ar', { month: 'long', year: 'numeric' });
+
+    function getHijriParts(dateObj) {
+      // returns {day, month, year} as numbers (safe)
+      const parts = fmtHijriPartsNum.formatToParts(dateObj);
+      const out = {};
+      for (const p of parts) {
+        if (p.type === 'day') out.day = Number(p.value);
+        if (p.type === 'month') out.month = Number(p.value);
+        if (p.type === 'year') out.year = Number(p.value);
+      }
+      // fallback safety
+      if (!out.day || !out.month || !out.year) {
+        const s = fmtHijriPartsNum.format(dateObj); // e.g., "1/9/1447 AH"
+        const m = s.match(/(\d+)\D+(\d+)\D+(\d+)/);
+        if (m) { out.day = Number(m[1]); out.month = Number(m[2]); out.year = Number(m[3]); }
+      }
+      return out;
+    }
+
+    let calCurrent = new Date();
+    calCurrent.setDate(1);
+
+    function renderCalendarMonth() {
+      const grid = document.getElementById('calendar-grid');
+      const label = document.getElementById('cal-month-label');
+      const details = document.getElementById('calendar-details');
+      if (!grid || !label) return;
+
+      const year = calCurrent.getFullYear();
+      const month = calCurrent.getMonth();
+
+      label.textContent = `${fmtGregMonth.format(calCurrent)}  •  ${fmtHijriDisplay.format(calCurrent)}`;
+
+      const firstDay = new Date(year, month, 1);
+      const startDow = firstDay.getDay(); // 0 Sunday
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+      // build header row (days of week)
+      const headerCells = AR_DOW.map(d => `<div class="dow">${d}</div>`).join('');
+
+      // leading blanks (previous month)
+      const leading = Array.from({length: startDow}, (_, i) => {
+        const d = new Date(year, month, 1 - (startDow - i));
+        const h = getHijriParts(d);
+        return dayCellHTML(d, h, true);
+      }).join('');
+
+      // current month days
+      const days = Array.from({length: daysInMonth}, (_, i) => {
+        const d = new Date(year, month, i + 1);
+        const h = getHijriParts(d);
+        return dayCellHTML(d, h, false);
+      }).join('');
+
+      // trailing blanks to fill last week
+      const totalCells = startDow + daysInMonth;
+      const trailingCount = (7 - (totalCells % 7)) % 7;
+      const trailing = Array.from({length: trailingCount}, (_, i) => {
+        const d = new Date(year, month, daysInMonth + (i + 1));
+        const h = getHijriParts(d);
+        return dayCellHTML(d, h, true);
+      }).join('');
+
+      grid.innerHTML = headerCells + leading + days + trailing;
+
+      // click handling
+      grid.querySelectorAll('.day[data-date]').forEach(el => {
+        el.addEventListener('click', () => {
+          grid.querySelectorAll('.day').forEach(x => x.classList.remove('selected'));
+          el.classList.add('selected');
+          const iso = el.getAttribute('data-date');
+          const [yy,mm,dd] = iso.split('-').map(n=>parseInt(n,10));
+          const d = new Date(yy, mm-1, dd);
+          const h = getHijriParts(d);
+          const key = `${h.month}-${h.day}`;
+          const holidayName = HOLIDAYS_HIJRI[key];
+
+          const gregLabel = `${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()}`;
+          const hijriLabel = fmtHijriDisplay.format(d);
+
+          details.innerHTML = `
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <div><span style="color:#22c55e;font-weight:900">ميلادي:</span> ${gregLabel}</div>
+              <div><span style="color:#fbbf24;font-weight:900">هجري:</span> ${hijriLabel}</div>
+              ${holidayName ? `<div><span style="color:#ef4444;font-weight:900">مناسبة:</span> ${holidayName}</div>` : `<div style="opacity:.75">لا توجد مناسبة مميزة في هذا اليوم ضمن القائمة.</div>`}
+              <div style="opacity:.75;font-size:12px">ملاحظة: التقويم الهجري قد يختلف يوماً حسب الرؤية المحلية.</div>
+            </div>
+          `;
+        });
+      });
+
+      if (details) details.textContent = 'اختر يوماً لعرض التفاصيل';
+    }
+
+    function dayCellHTML(d, h, muted) {
+      const key = `${h.month}-${h.day}`;
+      const holidayName = HOLIDAYS_HIJRI[key];
+      const iso = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+
+      return `
+        <div class="day ${muted ? 'muted' : ''} ${holidayName ? 'holiday' : ''}" data-date="${iso}">
+          ${holidayName ? `<div class="holiday-tag">★</div>` : ``}
+          <div class="g-date">${d.getDate()}</div>
+          <div class="h-date">${h.day}/${h.month}</div>
+        </div>
+      `;
+    }
+
+    function initCalendar() {
+      const prev = document.getElementById('cal-prev');
+      const next = document.getElementById('cal-next');
+      if (prev) prev.addEventListener('click', () => { calCurrent.setMonth(calCurrent.getMonth() - 1); renderCalendarMonth(); });
+      if (next) next.addEventListener('click', () => { calCurrent.setMonth(calCurrent.getMonth() + 1); renderCalendarMonth(); });
+
+      renderCalendarMonth();
+    }
+
+    // تأكيد تشغيل إضافاتنا بعد تحميل الصفحة
+    document.addEventListener('DOMContentLoaded', () => {
+      initDuaPrefsModal();
+      initCalendar();
+      if (typeof initCalendarExtras === "function") { initCalendarExtras(); }
+    });
+
+
+      // =========================
+      // NOUR modules: Azkar / Tasbih / Asma ul-Husna (99)
+      // =========================
+
+      const ASMA_99 = [
+        {n:1, ar:"ٱللَّٰه", tr:"Allah", en:"God"},
+        {n:2, ar:"ٱلرَّحْمَٰن", tr:"Ar-Rahman", en:"The Most Merciful"},
+        {n:3, ar:"ٱلرَّحِيم", tr:"Ar-Rahim", en:"The Especially Merciful"},
+        {n:4, ar:"ٱلْمَلِك", tr:"Al-Malik", en:"The King"},
+        {n:5, ar:"ٱلْقُدُّوس", tr:"Al-Quddus", en:"The Most Holy"},
+        {n:6, ar:"ٱلسَّلَام", tr:"As-Salam", en:"The Source of Peace"},
+        {n:7, ar:"ٱلْمُؤْمِن", tr:"Al-Mu’min", en:"The Giver of Faith"},
+        {n:8, ar:"ٱلْمُهَيْمِن", tr:"Al-Muhaymin", en:"The Guardian"},
+        {n:9, ar:"ٱلْعَزِيز", tr:"Al-‘Aziz", en:"The Mighty"},
+        {n:10, ar:"ٱلْجَبَّار", tr:"Al-Jabbar", en:"The Compeller"},
+        {n:11, ar:"ٱلْمُتَكَبِّر", tr:"Al-Mutakabbir", en:"The Supreme"},
+        {n:12, ar:"ٱلْخَالِق", tr:"Al-Khaliq", en:"The Creator"},
+        {n:13, ar:"ٱلْبَارِئ", tr:"Al-Bari’", en:"The Originator"},
+        {n:14, ar:"ٱلْمُصَوِّر", tr:"Al-Musawwir", en:"The Fashioner"},
+        {n:15, ar:"ٱلْغَفَّار", tr:"Al-Ghaffar", en:"The Forgiving"},
+        {n:16, ar:"ٱلْقَهَّار", tr:"Al-Qahhar", en:"The Subduer"},
+        {n:17, ar:"ٱلْوَهَّاب", tr:"Al-Wahhab", en:"The Bestower"},
+        {n:18, ar:"ٱلرَّزَّاق", tr:"Ar-Razzaq", en:"The Provider"},
+        {n:19, ar:"ٱلْفَتَّاح", tr:"Al-Fattah", en:"The Opener"},
+        {n:20, ar:"ٱلْعَلِيم", tr:"Al-‘Alim", en:"The All-Knowing"},
+        {n:21, ar:"ٱلْقَابِض", tr:"Al-Qabid", en:"The Withholder"},
+        {n:22, ar:"ٱلْبَاسِط", tr:"Al-Basit", en:"The Extender"},
+        {n:23, ar:"ٱلْخَافِض", tr:"Al-Khafid", en:"The Reducer"},
+        {n:24, ar:"ٱلرَّافِع", tr:"Ar-Rafi‘", en:"The Exalter"},
+        {n:25, ar:"ٱلْمُعِزّ", tr:"Al-Mu‘izz", en:"The Honorer"},
+        {n:26, ar:"ٱلْمُذِلّ", tr:"Al-Mudhill", en:"The Humiliator"},
+        {n:27, ar:"ٱلسَّمِيع", tr:"As-Sami‘", en:"The All-Hearing"},
+        {n:28, ar:"ٱلْبَصِير", tr:"Al-Basir", en:"The All-Seeing"},
+        {n:29, ar:"ٱلْحَكَم", tr:"Al-Hakam", en:"The Judge"},
+        {n:30, ar:"ٱلْعَدْل", tr:"Al-‘Adl", en:"The Just"},
+        {n:31, ar:"ٱللَّطِيف", tr:"Al-Latif", en:"The Subtle"},
+        {n:32, ar:"ٱلْخَبِير", tr:"Al-Khabir", en:"The All-Aware"},
+        {n:33, ar:"ٱلْحَلِيم", tr:"Al-Halim", en:"The Forbearing"},
+        {n:34, ar:"ٱلْعَظِيم", tr:"Al-‘Azim", en:"The Magnificent"},
+        {n:35, ar:"ٱلْغَفُور", tr:"Al-Ghafur", en:"The Much-Forgiving"},
+        {n:36, ar:"ٱلشَّكُور", tr:"Ash-Shakur", en:"The Appreciative"},
+        {n:37, ar:"ٱلْعَلِيّ", tr:"Al-‘Aliyy", en:"The Most High"},
+        {n:38, ar:"ٱلْكَبِير", tr:"Al-Kabir", en:"The Greatest"},
+        {n:39, ar:"ٱلْحَفِيظ", tr:"Al-Hafiz", en:"The Preserver"},
+        {n:40, ar:"ٱلْمُقِيت", tr:"Al-Muqit", en:"The Sustainer"},
+        {n:41, ar:"ٱلْحَسِيب", tr:"Al-Hasib", en:"The Reckoner"},
+        {n:42, ar:"ٱلْجَلِيل", tr:"Al-Jalil", en:"The Majestic"},
+        {n:43, ar:"ٱلْكَرِيم", tr:"Al-Karim", en:"The Generous"},
+        {n:44, ar:"ٱلرَّقِيب", tr:"Ar-Raqib", en:"The Watchful"},
+        {n:45, ar:"ٱلْمُجِيب", tr:"Al-Mujib", en:"The Responsive"},
+        {n:46, ar:"ٱلْوَاسِع", tr:"Al-Wasi‘", en:"The All-Encompassing"},
+        {n:47, ar:"ٱلْحَكِيم", tr:"Al-Hakim", en:"The Wise"},
+        {n:48, ar:"ٱلْوَدُود", tr:"Al-Wadud", en:"The Loving"},
+        {n:49, ar:"ٱلْمَجِيد", tr:"Al-Majid", en:"The Glorious"},
+        {n:50, ar:"ٱلْبَاعِث", tr:"Al-Ba‘ith", en:"The Resurrector"},
+        {n:51, ar:"ٱلشَّهِيد", tr:"Ash-Shahid", en:"The Witness"},
+        {n:52, ar:"ٱلْحَقّ", tr:"Al-Haqq", en:"The Truth"},
+        {n:53, ar:"ٱلْوَكِيل", tr:"Al-Wakil", en:"The Trustee"},
+        {n:54, ar:"ٱلْقَوِيّ", tr:"Al-Qawiyy", en:"The Strong"},
+        {n:55, ar:"ٱلْمَتِين", tr:"Al-Matin", en:"The Firm"},
+        {n:56, ar:"ٱلْوَلِيّ", tr:"Al-Waliyy", en:"The Protecting Friend"},
+        {n:57, ar:"ٱلْحَمِيد", tr:"Al-Hamid", en:"The Praiseworthy"},
+        {n:58, ar:"ٱلْمُحْصِي", tr:"Al-Muhsi", en:"The Counter"},
+        {n:59, ar:"ٱلْمُبْدِئ", tr:"Al-Mubdi’", en:"The Originator"},
+        {n:60, ar:"ٱلْمُعِيد", tr:"Al-Mu‘id", en:"The Restorer"},
+        {n:61, ar:"ٱلْمُحْيِي", tr:"Al-Muhyi", en:"The Giver of Life"},
+        {n:62, ar:"ٱلْمُمِيت", tr:"Al-Mumit", en:"The Taker of Life"},
+        {n:63, ar:"ٱلْحَيّ", tr:"Al-Hayy", en:"The Ever-Living"},
+        {n:64, ar:"ٱلْقَيُّوم", tr:"Al-Qayyum", en:"The Sustainer"},
+        {n:65, ar:"ٱلْوَاجِد", tr:"Al-Wajid", en:"The Finder"},
+        {n:66, ar:"ٱلْمَاجِد", tr:"Al-Majid", en:"The Noble"},
+        {n:67, ar:"ٱلْوَاحِد", tr:"Al-Wahid", en:"The One"},
+        {n:68, ar:"ٱلْأَحَد", tr:"Al-Ahad", en:"The Unique"},
+        {n:69, ar:"ٱلصَّمَد", tr:"As-Samad", en:"The Eternal Refuge"},
+        {n:70, ar:"ٱلْقَادِر", tr:"Al-Qadir", en:"The Able"},
+        {n:71, ar:"ٱلْمُقْتَدِر", tr:"Al-Muqtadir", en:"The Powerful"},
+        {n:72, ar:"ٱلْمُقَدِّم", tr:"Al-Muqaddim", en:"The Expediter"},
+        {n:73, ar:"ٱلْمُؤَخِّر", tr:"Al-Mu’akhkhir", en:"The Delayer"},
+        {n:74, ar:"ٱلْأَوَّل", tr:"Al-Awwal", en:"The First"},
+        {n:75, ar:"ٱلْآخِر", tr:"Al-Akhir", en:"The Last"},
+        {n:76, ar:"ٱلظَّاهِر", tr:"Az-Zahir", en:"The Manifest"},
+        {n:77, ar:"ٱلْبَاطِن", tr:"Al-Batin", en:"The Hidden"},
+        {n:78, ar:"ٱلْوَالِي", tr:"Al-Wali", en:"The Governor"},
+        {n:79, ar:"ٱلْمُتَعَالِي", tr:"Al-Muta‘ali", en:"The Most Exalted"},
+        {n:80, ar:"ٱلْبَرّ", tr:"Al-Barr", en:"The Source of Goodness"},
+        {n:81, ar:"ٱلتَّوَّاب", tr:"At-Tawwab", en:"The Accepter of Repentance"},
+        {n:82, ar:"ٱلْمُنْتَقِم", tr:"Al-Muntaqim", en:"The Avenger"},
+        {n:83, ar:"ٱلْعَفُوّ", tr:"Al-‘Afuww", en:"The Pardoner"},
+        {n:84, ar:"ٱلرَّءُوف", tr:"Ar-Ra’uf", en:"The Compassionate"},
+        {n:85, ar:"مَالِكُ ٱلْمُلْك", tr:"Malik-ul-Mulk", en:"Owner of Sovereignty"},
+        {n:86, ar:"ذُو ٱلْجَلَالِ وَٱلْإِكْرَام", tr:"Dhu-l-Jalali wa-l-Ikram", en:"Lord of Majesty & Honor"},
+        {n:87, ar:"ٱلْمُقْسِط", tr:"Al-Muqsit", en:"The Equitable"},
+        {n:88, ar:"ٱلْجَامِع", tr:"Al-Jami‘", en:"The Gatherer"},
+        {n:89, ar:"ٱلْغَنِيّ", tr:"Al-Ghaniyy", en:"The Self-Sufficient"},
+        {n:90, ar:"ٱلْمُغْنِي", tr:"Al-Mughni", en:"The Enricher"},
+        {n:91, ar:"ٱلْمَانِع", tr:"Al-Mani‘", en:"The Preventer"},
+        {n:92, ar:"ٱلضَّار", tr:"Ad-Darr", en:"The Afflicter"},
+        {n:93, ar:"ٱلنَّافِع", tr:"An-Nafi‘", en:"The Benefiter"},
+        {n:94, ar:"ٱلنُّور", tr:"An-Nur", en:"The Light"},
+        {n:95, ar:"ٱلْهَادِي", tr:"Al-Hadi", en:"The Guide"},
+        {n:96, ar:"ٱلْبَدِيع", tr:"Al-Badi‘", en:"The Incomparable"},
+        {n:97, ar:"ٱلْبَاقِي", tr:"Al-Baqi", en:"The Everlasting"},
+        {n:98, ar:"ٱلْوَارِث", tr:"Al-Warith", en:"The Heir"},
+        {n:99, ar:"ٱلرَّشِيد", tr:"Ar-Rashid", en:"The Guide to the Right Path"},
+      ];
+
+      const AZKAR = {
+        morning: [
+          {ar:"أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ", en:"I seek refuge in Allah from Satan, the accursed."},
+          {ar:"اللَّهُمَّ بِكَ أَصْبَحْنَا وَبِكَ أَمْسَيْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ", en:"O Allah, by You we enter the morning and by You we enter the evening; by You we live and by You we die, and to You is the resurrection."},
+          {ar:"أَصْبَحْنَا عَلَى فِطْرَةِ الإِسْلَامِ، وَعَلَى كَلِمَةِ الإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ ﷺ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ المُشْرِكِينَ", en:"We have entered a new morning upon the natural religion of Islam, the word of sincerity, the religion of our Prophet Muhammad ﷺ and the way of our father Ibrahim, upright and Muslim, and he was not of the polytheists."},
+          {ar:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ (100)", en:"Glory be to Allah and praise be to Him (100x)."},
+          {ar:"لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ (100)", en:"None has the right to be worshiped but Allah alone without partner; His is the dominion and His is the praise, and He is capable of all things (100x)."},
+          {ar:"اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا", en:"O Allah, I ask You for beneficial knowledge, good provision, and accepted deeds."},
+          {ar:"حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ، عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ (7)", en:"Allah is sufficient for me; none has the right to be worshiped but Him. In Him I put my trust and He is Lord of the Mighty Throne (7x)."},
+          {ar:"بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ (3)", en:"In the Name of Allah, with Whose Name nothing can harm on earth or in heaven; He is the All-Hearing, All-Knowing (3x)."},
+          {ar:"رَضِيتُ بِاللَّهِ رَبًّا، وَبِالإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا (3)", en:"I am pleased with Allah as Lord, Islam as religion, and Muhammad ﷺ as Prophet (3x)."},
+          {ar:"اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ (3)", en:"O Allah, grant me well-being in my body; O Allah, grant me well-being in my hearing; O Allah, grant me well-being in my sight; none has the right to be worshiped but You (3x)."},
+          {ar:"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ، وَالْفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَهَ إِلَّا أَنْتَ (3)", en:"O Allah, I seek refuge in You from disbelief and poverty, and I seek refuge in You from the punishment of the grave; none has the right to be worshiped but You (3x)."},
+          {ar:"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَأَعُوذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ، وَأَعُوذُ بِكَ مِنَ الْجُبْنِ وَالْبُخْلِ، وَأَعُوذُ بِكَ مِنْ غَلَبَةِ الدَّيْنِ وَقَهْرِ الرِّجَالِ", en:"O Allah, I seek refuge in You from anxiety and sorrow, weakness and laziness, cowardice and miserliness, the burden of debts and being overpowered by men."},
+        ],
+        evening: [
+          {ar:"اللَّهُمَّ بِكَ أَمْسَيْنَا وَبِكَ أَصْبَحْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ الْمَصِيرُ", en:"O Allah, by You we enter the evening and by You we enter the morning; by You we live and by You we die, and to You is the return."},
+          {ar:"أَمْسَيْنَا عَلَى فِطْرَةِ الإِسْلَامِ، وَعَلَى كَلِمَةِ الإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ ﷺ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ المُشْرِكِينَ", en:"We have entered the evening upon the natural religion of Islam, the word of sincerity, the religion of our Prophet Muhammad ﷺ and the way of our father Ibrahim, upright and Muslim, and he was not of the polytheists."},
+          {ar:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ (100)", en:"Glory be to Allah and praise be to Him (100x)."},
+          {ar:"حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ، عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ (7)", en:"Allah is sufficient for me; none has the right to be worshiped but Him. In Him I put my trust and He is Lord of the Mighty Throne (7x)."},
+          {ar:"بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ (3)", en:"In the Name of Allah, with Whose Name nothing can harm on earth or in heaven; He is the All-Hearing, All-Knowing (3x)."},
+          {ar:"رَضِيتُ بِاللَّهِ رَبًّا، وَبِالإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا (3)", en:"I am pleased with Allah as Lord, Islam as religion, and Muhammad ﷺ as Prophet (3x)."},
+          {ar:"أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ (3)", en:"I seek refuge in the perfect words of Allah from the evil of what He has created (3x)."},
+          {ar:"اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ", en:"O Allah, I ask You for pardon and well-being in this world and the Hereafter."},
+        ],
+        sleep: [
+          {ar:"بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا", en:"In Your Name, O Allah, I die and I live."},
+          {ar:"اللَّهُمَّ إِنِّي أَسْلَمْتُ نَفْسِي إِلَيْكَ، وَفَوَّضْتُ أَمْرِي إِلَيْكَ، وَوَجَّهْتُ وَجْهِي إِلَيْكَ، وَأَلْجَأْتُ ظَهْرِي إِلَيْكَ، رَغْبَةً وَرَهْبَةً إِلَيْكَ، لَا مَلْجَأَ وَلَا مَنْجَا مِنْكَ إِلَّا إِلَيْكَ، آمَنْتُ بِكِتَابِكَ الَّذِي أَنْزَلْتَ، وَبِنَبِيِّكَ الَّذِي أَرْسَلْتَ", en:"O Allah, I submit myself to You, entrust my affairs to You, turn my face to You, and rely upon You in hope and fear of You. There is no refuge or escape from You except to You. I believe in Your Book and in Your Prophet whom You sent."},
+          {ar:"سُبْحَانَ اللَّهِ (33) وَالْحَمْدُ لِلَّهِ (33) وَاللَّهُ أَكْبَرُ (34)", en:"Glory be to Allah (33x), praise be to Allah (33x), and Allah is the Greatest (34x)."},
+          {ar:"آيَةُ الْكُرْسِيِّ", en:"Ayat al-Kursi (2:255)."},
+        ],
+        wake: [
+          {ar:"الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ", en:"Praise be to Allah who gave us life after causing us to die, and to Him is the resurrection."},
+        ],
+        after_prayer: [
+          {ar:"أَسْتَغْفِرُ اللهَ (3)", en:"I seek Allah's forgiveness (3x)."},
+          {ar:"اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ", en:"O Allah, You are Peace and from You is peace. Blessed are You, O Possessor of Majesty and Honor."},
+          {ar:"سُبْحَانَ اللهِ (33) وَالْحَمْدُ للهِ (33) وَاللهُ أَكْبَرُ (33)", en:"Glory be to Allah (33x), praise be to Allah (33x), Allah is the Greatest (33x)."},
+          {ar:"لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ", en:"None has the right to be worshiped but Allah alone without partner; His is the dominion and His is the praise, and He is capable of all things."},
+        ],
+        distress: [
+          {ar:"لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ", en:"None has the right to be worshiped but You; glory be to You. Indeed, I have been of the wrongdoers."},
+          {ar:"حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ", en:"Allah is sufficient for us and the best disposer of affairs."},
+        ],
+        travel: [
+          {ar:"سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ", en:"Glory be to Him who has subjected this to us, and we could never have it (by our efforts). And surely, to our Lord we will return."},
+        ],
+        general: [
+          {ar:"لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ", en:"There is no power nor might except with Allah."},
+          {ar:"سُبْحَانَ اللهِ وَبِحَمْدِهِ", en:"Glory be to Allah and praise be to Him."},
+          {ar:"سُبْحَانَ اللهِ الْعَظِيمِ", en:"Glory be to Allah, the Magnificent."},
+          {ar:"اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ", en:"O Allah, send blessings upon Muhammad and the family of Muhammad."},
+        ],
+      };
+
+      // --- Asma render
+
+      // --- Asma render
+      function renderAsma(query=""){
+        const q = (query||"").trim().toLowerCase();
+        const lang = (typeof CURRENT_LANG !== 'undefined' ? CURRENT_LANG : 'ar');
+        const list = ASMA_99.filter(x=>{
+          if(!q) return true;
+          return (x.ar||"").includes(query) || (x.tr||"").toLowerCase().includes(q) || (x.en||"").toLowerCase().includes(q);
+        });
+        const grid = document.getElementById("asmaGrid");
+        const pill = document.getElementById("asmaCountPill");
+        if(pill) pill.textContent = String(list.length) + " / 99";
+        if(!grid) return;
+        grid.innerHTML = list.map(x=>`
+          <div class="asma-card" role="button" tabindex="0" data-asma="${x.n}">
+            <div class="asma-num">${x.n}</div>
+            <div class="asma-ar">${x.ar}</div>
+            <div class="asma-tr">${x.tr}</div>
+            <div class="asma-mean">${lang==="en" ? x.en : x.en}</div>
+          </div>
+        `).join("");
+      }
+
+      // --- Azkar browsing
+      let currentAzkarCat = "morning";
+      let currentAzkarIndex = 0;
+
+      function getAzkarFiltered(){
+        const q = (document.getElementById("azkarSearch")?.value || "").trim().toLowerCase();
+        const items = (AZKAR[currentAzkarCat] || []);
+        if(!q) return items;
+        return items.filter(x => (x.ar||"").includes(q) || (x.en||"").toLowerCase().includes(q));
+      }
+
+      function renderAzkar(){
+        const listEl = document.getElementById("azkarList");
+        if(!listEl) return;
+        const items = getAzkarFiltered();
+        if(items.length === 0){
+          listEl.innerHTML = `<div class="azkar-item"><div class="tiny">${t("loading")}</div></div>`;
+          return;
+        }
+        if(currentAzkarIndex >= items.length) currentAzkarIndex = 0;
+        const item = items[currentAzkarIndex];
+        listEl.innerHTML = `
+          <div class="azkar-item">
+            <div class="azkar-ar">${item.ar}</div>
+            <div class="azkar-en">${item.en || ""}</div>
+            <div class="azkar-meta">
+              <span class="badge">#${currentAzkarIndex+1} / ${items.length}</span>
+              <span class="badge">${t("azkar_title")}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      async function copyAzkarCurrent(){
+        const items = getAzkarFiltered();
+        if(!items.length) return;
+        const item = items[currentAzkarIndex];
+        const txt = `${item.ar}\n\n${item.en||""}`;
+        try{
+          await navigator.clipboard.writeText(txt);
+          toast("✅ " + t("copy"));
+        }catch(e){
+          const ta = document.createElement("textarea");
+          ta.value = txt; document.body.appendChild(ta);
+          ta.select(); document.execCommand("copy");
+          ta.remove();
+          toast("✅ " + t("copy"));
+        }
+      }
+
+      // --- Tasbih
+      const TASBIH_PRESETS = {
+        subhanallah: "سبحان الله",
+        alhamdulillah: "الحمد لله",
+        allahuakbar: "الله أكبر",
+        la_ilaha_illa_allah: "لا إله إلا الله",
+        astaghfirullah: "أستغفر الله",
+        salawat: "اللهم صلّ على محمد",
+      };
+
+      function tasbihKey(){
+        const preset = document.getElementById("tasbihPreset")?.value || "subhanallah";
+        const dh = preset==="custom" ? (document.getElementById("tasbihCustom")?.value||"") : (TASBIH_PRESETS[preset]||preset);
+        return "tasbih:" + dh;
+      }
+
+      function loadTasbih(){
+        const key = tasbihKey();
+        const v = parseInt(localStorage.getItem(key) || "0", 10);
+        return isFinite(v) ? v : 0;
+      }
+
+      function saveTasbih(v){
+        localStorage.setItem(tasbihKey(), String(v));
+      }
+
+      function updateTasbihUI(){
+        const countEl = document.getElementById("tasbihCount");
+        const progEl = document.getElementById("tasbihProgress");
+        const target = parseInt(document.getElementById("tasbihTarget")?.value || "0", 10) || 0;
+        const v = loadTasbih();
+        if(countEl) countEl.textContent = String(v);
+        if(progEl){
+          if(target>0){
+            const left = Math.max(0, target - v);
+            progEl.textContent = `${t("remaining")}: ${left} — ${Math.min(100, Math.round((v/target)*100))}%`;
+          } else {
+            progEl.textContent = "";
+          }
+        }
+      }
+
+      function bumpTasbih(delta){
+        let v = loadTasbih();
+        v = Math.max(0, v + delta);
+        saveTasbih(v);
+        updateTasbihUI();
+      }
+
+      function initNourModules(){
+        // Asma
+        renderAsma("");
+        document.getElementById("asmaSearch")?.addEventListener("input", (e)=>renderAsma(e.target.value));
+
+        // Azkar
+        document.querySelectorAll('button.chip[data-azkar-cat]').forEach(btn=>{
+          btn.addEventListener("click", ()=>{
+            document.querySelectorAll('button.chip[data-azkar-cat]').forEach(b=>b.classList.remove("active"));
+            btn.classList.add("active");
+            currentAzkarCat = btn.dataset.azkarCat || "morning";
+            currentAzkarIndex = 0;
+            renderAzkar();
+          });
+        });
+        document.getElementById("azkarSearch")?.addEventListener("input", ()=>{ currentAzkarIndex = 0; renderAzkar(); });
+        document.getElementById("azkarPrev")?.addEventListener("click", ()=>{ const items=getAzkarFiltered(); if(!items.length) return; currentAzkarIndex=(currentAzkarIndex-1+items.length)%items.length; renderAzkar(); });
+        document.getElementById("azkarNext")?.addEventListener("click", ()=>{ const items=getAzkarFiltered(); if(!items.length) return; currentAzkarIndex=(currentAzkarIndex+1)%items.length; renderAzkar(); });
+        document.getElementById("azkarCopy")?.addEventListener("click", copyAzkarCurrent);
+        renderAzkar();
+
+        // Tasbih
+        const presetSel = document.getElementById("tasbihPreset");
+        const customInp = document.getElementById("tasbihCustom");
+        presetSel?.addEventListener("change", ()=>{
+          const v = presetSel.value;
+          if(customInp) customInp.style.display = (v==="custom") ? "block" : "none";
+          updateTasbihUI();
+        });
+        customInp?.addEventListener("input", ()=>updateTasbihUI());
+        document.getElementById("tasbihTarget")?.addEventListener("input", ()=>updateTasbihUI());
+        document.getElementById("tasbihTap")?.addEventListener("click", ()=>bumpTasbih(1));
+        document.getElementById("tasbihPlus")?.addEventListener("click", ()=>bumpTasbih(1));
+        document.getElementById("tasbihMinus")?.addEventListener("click", ()=>bumpTasbih(-1));
+        document.getElementById("tasbihReset")?.addEventListener("click", ()=>{ saveTasbih(0); updateTasbihUI(); });
+        document.getElementById("tasbihShare")?.addEventListener("click", async ()=>{
+          const preset = presetSel?.value || "subhanallah";
+          const dh = preset==="custom" ? (customInp?.value||"") : (TASBIH_PRESETS[preset]||preset);
+          const v = loadTasbih();
+          const msg = `${dh}\n${t("tasbih_title")}: ${v}`;
+          if(navigator.share){
+            try{ await navigator.share({text: msg}); }catch(e){}
+          } else {
+            try{ await navigator.clipboard.writeText(msg); toast("✅ " + t("copy")); }catch(e){}
+          }
+        });
+        updateTasbihUI();
+      }
+
+
+    // Theme (light default, optional dark)
+    (function initTheme(){
+      const saved = localStorage.getItem("raya_theme");
+      if(saved === "dark"){ document.documentElement.classList.add("theme-dark"); }
+      const btn = document.getElementById("theme-toggle");
+      const updateIcon = ()=>{ btn.textContent = document.documentElement.classList.contains("theme-dark") ? "☀️" : "🌙"; };
+      if(btn){
+        updateIcon();
+        btn.addEventListener("click", ()=>{
+          document.documentElement.classList.toggle("theme-dark");
+          localStorage.setItem("raya_theme", document.documentElement.classList.contains("theme-dark") ? "dark" : "light");
+          updateIcon();
+        });
+      }
+    })();
+
+    // Info modal
+    (function initInfo(){
+      const openBtn = document.getElementById("info-toggle");
+      const modal = document.getElementById("info-modal");
+      const backdrop = document.getElementById("info-backdrop");
+      const closeBtn = document.getElementById("info-close");
+      const close = ()=>{
+        if(modal) modal.hidden = true;
+        if(backdrop) backdrop.hidden = true;
+      };
+      const open = ()=>{
+        if(modal) modal.hidden = false;
+        if(backdrop) backdrop.hidden = false;
+      };
+      openBtn?.addEventListener("click", open);
+      closeBtn?.addEventListener("click", close);
+      backdrop?.addEventListener("click", close);
+      document.addEventListener("keydown", (e)=>{ if(e.key==="Escape") close(); });
+    })();
+
+</script>
+<!-- إعدادات عرض الأدعية -->
+<div aria-hidden="true" class="modal" id="dua-modal">
+<div class="modal-backdrop" data-close="dua-modal"></div>
+<div aria-labelledby="dua-modal-title" aria-modal="true" class="modal-sheet" role="dialog">
+<div class="modal-header">
+<div class="modal-title" id="dua-modal-title">إعدادات عرض الأدعية</div>
+<button class="icon-btn" data-close="dua-modal" title="إغلاق" type="button">✕</button>
+</div>
+<div class="modal-body">
+<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin:8px 0 10px;"><button type="button" class="btn btn-primary install-btn-wide" id="install-in-info" onclick="installPWA()">تثبيت التطبيق ⬇️</button></div><div id="install-hint" style="font-size:12px;color:rgba(0,0,0,.65);margin:0 0 8px 0;text-align:right;"></div>
+
+<div class="hint">اختر الفئات التي تريد إظهارها (سيتم حفظ اختيارك على نفس الجهاز).</div>
+<div class="prefs-list" id="dua-prefs-list"></div>
+</div>
+<div class="modal-footer">
+<button class="btn" id="dua-prefs-save" type="button">حفظ</button>
+<button class="btn ghost" data-close="dua-modal" type="button">إلغاء</button>
+</div>
+</div>
+</div>
+<!-- التقويم: عرض السنة -->
+<div aria-hidden="true" class="modal" id="cal-year-modal">
+<div class="modal-backdrop" data-close="cal-year-modal"></div>
+<div aria-labelledby="cal-year-title" aria-modal="true" class="modal-sheet" role="dialog">
+<div class="modal-header">
+<div class="modal-title" id="cal-year-title">عرض السنة</div>
+<button class="icon-btn" data-close="cal-year-modal" title="إغلاق" type="button">✕</button>
+</div>
+<div class="modal-body">
+<div class="hint">اختر شهراً للانتقال إليه سريعاً.</div>
+<div id="cal-year-grid" style="display:grid; grid-template-columns: repeat(3, 1fr); gap:10px;"></div>
+</div>
+<div class="modal-footer">
+<button class="btn ghost" data-close="cal-year-modal" type="button">إغلاق</button>
+</div>
+</div>
+</div>
+<!-- التقويم: قائمة المناسبات -->
+<div aria-hidden="true" class="modal" id="cal-holidays-modal">
+<div class="modal-backdrop" data-close="cal-holidays-modal"></div>
+<div aria-labelledby="cal-holidays-title" aria-modal="true" class="modal-sheet" role="dialog">
+<div class="modal-header">
+<div class="modal-title" id="cal-holidays-title">المناسبات الإسلامية (تقريبية)</div>
+<button class="icon-btn" data-close="cal-holidays-modal" title="إغلاق" type="button">✕</button>
+</div>
+<div class="modal-body">
+<div class="hint">هذه القائمة تعتمد على اليوم/الشهر الهجري وقد تختلف يوماً حسب الرؤية المحلية.</div>
+<input id="cal-holidays-search" placeholder="ابحث عن مناسبة..." style="width:100%; padding:10px 12px; border-radius:14px; border:1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.06); color: rgba(255,255,255,.92); outline:none; margin-bottom:10px;"/>
+<div id="cal-holidays-list" style="display:grid; gap:8px;"></div>
+</div>
+<div class="modal-footer">
+<button class="btn ghost" data-close="cal-holidays-modal" type="button">إغلاق</button>
+</div>
+</div>
+</div>
+
+<div class="modal-backdrop" id="info-backdrop" hidden></div>
+<div class="modal" id="info-modal" role="dialog" aria-modal="true" aria-labelledby="info-title" hidden>
+  <div class="modal-card card">
+    <div class="modal-head">
+      <div class="modal-title" id="info-title" data-i18n="about_title">راية</div>
+      <button class="icon-btn" id="info-close" type="button" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <p data-i18n="about_ar_1"></p>
+      <p data-i18n="about_ar_2"></p>
+      <p data-i18n="about_ar_3"></p>
+      <hr class="sep"/>
+      <p data-i18n="about_en_1"></p>
+      <p data-i18n="about_en_2"></p>
+      <p data-i18n="about_en_3"></p>
+    </div>
+  </div>
+</div>
+
+
+<div id="infoModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;" onclick="if(event.target===this) closeInfoModal();">
+  <div style="max-width:560px;margin:8% auto;background:#fff;color:#222;padding:18px 18px 14px;border-radius:14px;position:relative;">
+    <button type="button" aria-label="إغلاق" onclick="closeInfoModal()" style="position:absolute;top:10px;inset-inline-start:10px;border:none;background:#f1f5f9;color:#111;border-radius:10px;padding:6px 10px;cursor:pointer;font-weight:800;">✕</button>
+    <h3 style="margin:0 0 10px 0;text-align:center;">ℹ️ عن تطبيق راية</h3>
+    <p style="margin:0 0 8px 0">مساحة رقمية هادئة للذكر، وتنظيم الوقت، والتقرب إلى الله.</p>
+    <p style="margin:0 0 8px 0">تطبيق مجاني، بلا إعلانات، بلا تتبع. صُنع بنية الصدقة الجارية، ومتاح للجميع.</p>
+    <hr style="border:none;border-top:1px solid #ddd;margin:12px 0">
+    <h4 style="margin:0 0 6px 0">طريقة التثبيت (PWA)</h4>
+    <ul style="margin:0 0 10px 0;padding-inline-start:18px;line-height:1.6">
+      <li><strong>Android / Chrome:</strong> ⋮ القائمة → إضافة إلى الشاشة الرئيسية</li>
+      <li><strong>iPhone / iPad / Safari:</strong> زر المشاركة → Add to Home Screen</li>
+      <li><strong>Windows / Mac (Chrome/Edge):</strong> أيقونة التثبيت من شريط العنوان</li>
+    </ul>
+    <h4 style="margin:0 0 6px 0">طريقة الاستخدام</h4>
+    <ul style="margin:0 0 12px 0;padding-inline-start:18px;line-height:1.6">
+      <li>اختر القسم من الأزرار الرئيسية.</li>
+      <li>كل شيء يُحفظ محلياً على جهازك.</li>
+      <li>تطبيق خفيف بدون تتبع وبدون إعلانات.</li>
+    </ul>
+    <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap">
+      <button type="button" onclick="closeInfoModal()" style="border:1px solid #cbd5e1;background:#fff;color:#111;border-radius:12px;padding:10px 14px;cursor:pointer;font-weight:800;">إغلاق</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+function openInfoModal(){
+  var m = document.getElementById('infoModal');
+  if(m) m.style.display = 'block';
+}
+function closeInfoModal(){
+  var m = document.getElementById('infoModal');
+  if(m) m.style.display = 'none';
+}
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape') closeInfoModal();
+});
+</script>
+<script>
+(function(){
+  // Register service worker
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function(){
+      navigator.serviceWorker.register("./service-worker.js").catch(function(e){ /* silent */ });
+    });
+  }
+
+  // Install prompt handling (Chrome/Edge/Android/Desktop)
+  let deferredPrompt = null;
+  const installBtn = document.getElementById("install-btn");
+  const hint = document.getElementById("install-hint");
+
+  function isIOS(){
+    return /iphone|ipad|ipod/i.test(navigator.userAgent);
+  }
+  function isInStandalone(){
+    return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  }
+
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    if (installBtn) installBtn.style.display = "inline-flex";
+    if (hint) hint.textContent = "";
+  });
+
+  window.addEventListener("appinstalled", () => {
+    deferredPrompt = null;
+    if (installBtn) installBtn.style.display = "none";
+    if (hint) hint.textContent = "تم تثبيت التطبيق ✅";
+  });
+
+  window.installPWA = async function(){
+    // iOS cannot be prompted programmatically
+    if (isInStandalone()) {
+      if (hint) hint.textContent = "التطبيق مثبت بالفعل ✅";
+      return;
+    }
+    if (isIOS()) {
+      if (hint) hint.textContent = "على iPhone/iPad: اضغط زر المشاركة ثم اختر Add to Home Screen.";
+      return;
+    }
+    if (!deferredPrompt) {
+      if (hint) hint.textContent = "التثبيت غير متاح الآن. افتح التطبيق عبر HTTPS أو Chrome/Edge.";
+      return;
+    }
+    deferredPrompt.prompt();
+    const choice = await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    if (choice && choice.outcome === "accepted") {
+      if (hint) hint.textContent = "جارٍ التثبيت…";
+    } else {
+      if (hint) hint.textContent = "تم إلغاء التثبيت.";
+    }
+  };
+
+  if (installBtn) installBtn.addEventListener("click", ()=> window.installPWA());
+})();
+</script>
+<!-- ====== Raya: Debug Localisation (safe, non-intrusif) ====== -->
+<div id="geoDebug" style="position:fixed;left:12px;bottom:12px;z-index:99999;max-width:92vw;
+  padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.75);color:#fff;font:13px/1.35 system-ui;
+  box-shadow:0 8px 22px rgba(0,0,0,.35);">
+  <div style="font-weight:700;margin-bottom:6px;">📍 Localisation (Debug)</div>
+  <div id="geoDebugTxt">—</div>
+  <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
+    <button id="geoBtn" type="button" style="padding:6px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.25);
+      background:rgba(255,255,255,.12);color:#fff;cursor:pointer;">GPS</button>
+    <button id="geoHide" type="button" style="padding:6px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.25);
+      background:rgba(255,255,255,.12);color:#fff;cursor:pointer;">Masquer</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  const box = document.getElementById('geoDebug');
+  const txt = document.getElementById('geoDebugTxt');
+  const btn = document.getElementById('geoBtn');
+  const hide = document.getElementById('geoHide');
+  if(!box||!txt||!btn||!hide) return;
+
+  hide.addEventListener('click', ()=> box.style.display='none');
+
+  async function reverseCity(lat, lon){
+    try{
+      const u = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}&zoom=10&addressdetails=1`;
+      const r = await fetch(u, {cache:'no-store', headers:{'Accept':'application/json'}});
+      if(!r.ok) return '';
+      const j = await r.json();
+      const a = j.address||{};
+      return (a.city||a.town||a.village||a.municipality||a.county||a.state||j.display_name||'').split(',')[0].trim();
+    }catch(e){ return ''; }
+  }
+
+  async function refresh(){
+    if(!navigator.geolocation){
+      txt.textContent = '❌ Geolocation non supportée';
+      return;
+    }
+    txt.textContent = '⏳ GPS...';
+    navigator.geolocation.getCurrentPosition(async (pos)=>{
+      const lat = pos.coords.latitude;
+      const lon = pos.coords.longitude;
+      const acc = pos.coords.accuracy ? Math.round(pos.coords.accuracy) : null;
+      const offMin = new Date().getTimezoneOffset();
+      const offH = (-offMin/60);
+      const offStr = `UTC${offH>=0?'+':''}${offH}`;
+      const city = await reverseCity(lat, lon);
+      txt.innerHTML =
+        `Ville: <b>${city||'—'}</b><br>`+
+        `Lat/Lon: <b>${lat.toFixed(6)}, ${lon.toFixed(6)}</b> ${acc?`(±${acc}m)`:''}<br>`+
+        `TZ: <b>${offStr}</b> (offsetMin=${offMin})`;
+    }, (err)=>{
+      txt.textContent = `❌ GPS erreur: ${err.code} - ${err.message || ''}`;
+    }, {enableHighAccuracy:true, timeout:15000, maximumAge:0});
+  }
+
+  btn.addEventListener('click', refresh);
+  // auto once (safe)
+  setTimeout(refresh, 800);
+})();
+</script>
+<!-- ====== /Raya Debug Localisation ====== -->
+
+</body>
+
+</html>
